@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee Attendance | Singhal Matta &amp; Co.</title>
+<meta name="description" content="Internal attendance register for Singhal Matta &amp; Co. staff.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0B1B2E">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html,body{margin:0;padding:0;background:#FFFFFF;color:#46535F;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:#0B1B2E;text-decoration:none}
+    a:hover{color:#A8823F}
+    ::selection{background:#C9A45C;color:#071223}
+    @media(max-width:600px){form{grid-template-columns:1fr !important}}
+    @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+  </style>
+</helmet>
+<div style="font-family:'Archivo',sans-serif" data-screen-label="Attendance">
+  <dc-import name="Site-Header" style="position:sticky;top:0;z-index:1000" hint-size="100%,130px"></dc-import>
+
+  <!-- PAGE HERO -->
+  <div style="background:#0B1B2E;position:relative;overflow:hidden">
+    <div style="max-width:1240px;margin:0 auto;box-sizing:border-box;padding:clamp(48px,6vw,72px) 5vw;position:relative">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+        <div style="width:44px;height:2px;background:#C9A45C"></div>
+        <div style="font-size:11.5px;letter-spacing:0.28em;text-transform:uppercase;color:#D3B577;font-weight:600">Staff Only</div>
+      </div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(30px,3.6vw,44px);font-weight:600;color:#FFFFFF;line-height:1.15;margin:0 0 18px">Employee attendance</h1>
+      <p style="font-size:15.5px;line-height:1.8;color:#AEBBCB;margin:0;max-width:640px">Fill this twice a day — once on reaching your place of work, once when leaving. The date and exact time are recorded by the office server the moment you submit, along with your live selfie and location.</p>
+    </div>
+  </div>
+
+  <!-- FORM -->
+  <div style="background:#F6F4EF;border-bottom:1px solid #E7E2D8">
+    <div style="max-width:860px;margin:0 auto;box-sizing:border-box;padding:clamp(56px,7vw,90px) 5vw">
+      <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:clamp(36px,5vw,56px)">
+
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div style="padding:12px 0">
+            <div style="width:56px;height:56px;border-radius:50%;background:#0B1B2E;display:flex;align-items:center;justify-content:center;margin-bottom:22px">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>
+            </div>
+            <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:600;color:#0B1B2E;margin-bottom:10px">{{ recType }} recorded.</div>
+            <p style="font-size:15.5px;line-height:1.8;color:#46535F;margin:0 0 26px;max-width:560px">Recorded by the office server — these values are what went into the register, not what your phone shows.</p>
+            <div style="display:flex;gap:2px;flex-wrap:wrap;background:#E7E2D8;border:1px solid #E7E2D8;max-width:560px">
+              <div style="flex:1;min-width:150px;background:#F6F4EF;padding:18px 20px">
+                <div style="font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:#8A8371;font-weight:700;margin-bottom:6px">Date</div>
+                <div style="font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:#0B1B2E">{{ recDate }}</div>
+              </div>
+              <div style="flex:1;min-width:120px;background:#F6F4EF;padding:18px 20px">
+                <div style="font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:#8A8371;font-weight:700;margin-bottom:6px">Day</div>
+                <div style="font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:#0B1B2E">{{ recDay }}</div>
+              </div>
+              <div style="flex:1;min-width:120px;background:#F6F4EF;padding:18px 20px">
+                <div style="font-size:10.5px;letter-spacing:0.22em;text-transform:uppercase;color:#8A8371;font-weight:700;margin-bottom:6px">Time</div>
+                <div style="font-family:'Playfair Display',serif;font-size:19px;font-weight:600;color:#0B1B2E">{{ recTime }}</div>
+              </div>
+            </div>
+            <button onClick="{{ again }}" style="margin-top:30px;background:#C9A45C;color:#0B1B2E;border:none;cursor:pointer;font-family:inherit;font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;padding:16px 34px" style-hover="background:#B8934B">Mark another entry</button>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+          <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:600;color:#0B1B2E;margin-bottom:8px">Mark your attendance</div>
+          <p style="font-size:14px;color:#8A94A0;margin:0 0 30px">Every field is required. The register does not accept partial entries.</p>
+
+          <div style="border:1px solid #E7E2D8;border-left:2px solid #C9A45C;background:#FBFAF7;padding:16px 20px;margin-bottom:32px;display:flex;gap:14px;align-items:flex-start">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+            <p style="font-size:13.5px;line-height:1.7;color:#46535F;margin:0">The <strong>date, day and time are stamped by the office server</strong> when you press submit — they cannot be typed, chosen or backdated. Your <strong>live selfie</strong> and <strong>location</strong> are recorded with the entry. By submitting, you consent to this.</p>
+          </div>
+
+          <form onSubmit="{{ submit }}" style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+            <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;top:-9999px;height:1px;width:1px;opacity:0">
+
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <label for="a-code" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;color:#33404E">Office access code*</label>
+              <input id="a-code" required type="password" name="accessCode" autocomplete="off" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:14px 16px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <label for="a-name" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;color:#33404E">Full name*</label>
+              <input id="a-name" required name="name" autocomplete="name" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:14px 16px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px">
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;grid-column:1/-1">
+              <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;color:#33404E">This entry is*</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                <label style="border:1px solid #D8D2C4;background:#FFFFFF;padding:16px 18px;display:flex;align-items:center;gap:12px;cursor:pointer" style-hover="border-color:#C9A45C">
+                  <input required type="radio" name="entryType" value="Time In" style="accent-color:#C9A45C;width:18px;height:18px;margin:0">
+                  <span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14.5px;font-weight:700;color:#0B1B2E">Time In</span><span style="font-size:12.5px;color:#8A94A0">I have reached the place of work</span></span>
+                </label>
+                <label style="border:1px solid #D8D2C4;background:#FFFFFF;padding:16px 18px;display:flex;align-items:center;gap:12px;cursor:pointer" style-hover="border-color:#C9A45C">
+                  <input required type="radio" name="entryType" value="Time Out" style="accent-color:#C9A45C;width:18px;height:18px;margin:0">
+                  <span style="display:flex;flex-direction:column;gap:3px"><span style="font-size:14.5px;font-weight:700;color:#0B1B2E">Time Out</span><span style="font-size:12.5px;color:#8A94A0">I am leaving the place of work</span></span>
+                </label>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;grid-column:1/-1">
+              <label for="a-place" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;color:#33404E">Place of working — client name and location*</label>
+              <input id="a-place" required name="place" placeholder="e.g. ABC Industries Ltd., Okhla Phase II" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:14px 16px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px">
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;grid-column:1/-1">
+              <label for="a-rem" style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;color:#33404E">Remarks*</label>
+              <textarea id="a-rem" required name="remarks" rows="3" placeholder="Work carried out / to be carried out today" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:14px 16px;font-family:inherit;font-size:14.5px;color:#0B1B2E;resize:vertical;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></textarea>
+            </div>
+
+            <!-- SELFIE — live camera only. There is deliberately NO file input
+                 on this page: the photo can only come off the camera stream,
+                 so yesterday's photo or a gallery image physically cannot be
+                 attached. -->
+            <div style="display:flex;flex-direction:column;gap:8px;grid-column:1/-1">
+              <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;color:#33404E">Live selfie at the place of work*</div>
+              <div style="border:1px dashed #C9A45C;background:#FBFAF7;padding:18px;box-sizing:border-box">
+                <div id="att-stage" style="position:relative;max-width:420px;margin:0 auto">
+                  <video id="att-video" autoplay playsinline muted style="display:none;width:100%;border:1px solid #E7E2D8;background:#0B1B2E;transform:scaleX(-1)"></video>
+                  <img id="att-photo" alt="Captured selfie" style="display:none;width:100%;border:1px solid #C9A45C">
+                  <canvas id="att-canvas" style="display:none"></canvas>
+                  <div id="att-cam-empty" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:34px 16px;text-align:center">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+                    <div style="font-size:13.5px;color:#46535F;line-height:1.6;max-width:300px">Your selfie must be taken <strong>live, here, now</strong>. Uploading a saved photo is not possible on this page.</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap">
+                  <button type="button" id="att-cam-btn" onClick="{{ camAction }}" style="background:#0B1B2E;color:#D3B577;border:none;cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;padding:14px 28px">Start camera</button>
+                  <button type="button" id="att-retake" onClick="{{ retake }}" style="display:none;background:#FFFFFF;color:#0B1B2E;border:1px solid #D8D2C4;cursor:pointer;font-family:inherit;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;padding:14px 28px">Retake</button>
+                </div>
+                <div id="att-cam-status" style="text-align:center;font-size:13px;color:#8A94A0;margin-top:12px;line-height:1.6"></div>
+              </div>
+            </div>
+
+            <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+              <div style="grid-column:1/-1;border:1px solid #C0392B;background:#FBEEEC;color:#8E2A1E;padding:14px 16px;font-size:13.5px;line-height:1.6">{{ error }}</div>
+            </sc-if>
+
+            <button type="submit" disabled="{{ sending }}" style="grid-column:1/-1;justify-self:start;background:#C9A45C;color:#0B1B2E;border:none;cursor:pointer;font-family:inherit;font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;padding:17px 40px" style-hover="background:#B8934B;transform:translateY(-3px);box-shadow:0 14px 28px rgba(11,27,46,0.22)" style-focus="outline:2px solid #0B1B2E;outline-offset:2px">{{ btnLabel }}</button>
+          </form>
+        </sc-if>
+
+      </div>
+      <p style="font-size:12.5px;color:#8A8371;margin:22px 4px 0;line-height:1.7">This page is for employees of Singhal Matta &amp; Co. only. Selfies and locations are stored in the firm's private records and are not published anywhere.</p>
+    </div>
+  </div>
+
+  <dc-import name="Site-Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+// Paste the Apps Script Web App URL (ends in /exec) from
+// apps-script/AttendanceHandler.gs.txt here:
+const SCRIPT_URL = "REPLACE_WITH_YOUR_ATTENDANCE_APPS_SCRIPT_URL";
+
+class Component extends DCLogic {
+  state = { sent: false, sending: false, error: '', recDate: '', recDay: '', recTime: '', recType: '' };
+
+  componentDidMount() {
+    this._stream = null;   // live camera stream
+    this._photo = null;    // captured JPEG data URL — the only way a photo exists here
+  }
+
+  componentWillUnmount() { this._stopStream(); }
+
+  _el(id) { return document.getElementById(id); }
+
+  _stopStream() {
+    if (this._stream) { this._stream.getTracks().forEach((t) => t.stop()); this._stream = null; }
+  }
+
+  // Re-render (setState) can rebuild the DOM subtree, which drops the video's
+  // srcObject and our imperative show/hide state. Everything visual about the
+  // camera is therefore restored from instance fields in one place.
+  _syncCamUI() {
+    const video = this._el('att-video'), photo = this._el('att-photo'),
+      empty = this._el('att-cam-empty'), btn = this._el('att-cam-btn'),
+      retake = this._el('att-retake');
+    if (!btn) return;
+    if (this._photo) {
+      photo.src = this._photo; photo.style.display = 'block';
+      video.style.display = 'none'; empty.style.display = 'none';
+      btn.style.display = 'none'; retake.style.display = 'inline-block';
+      this._status('Selfie captured. It will be submitted with this entry.');
+    } else if (this._stream) {
+      video.srcObject = this._stream; video.play();
+      video.style.display = 'block'; photo.style.display = 'none'; empty.style.display = 'none';
+      btn.textContent = 'Capture selfie'; btn.style.display = 'inline-block'; retake.style.display = 'none';
+      this._status('Camera is live. Frame your face with the workplace visible behind you, then capture.');
+    } else {
+      video.style.display = 'none'; photo.style.display = 'none'; empty.style.display = 'flex';
+      btn.textContent = 'Start camera'; btn.style.display = 'inline-block'; retake.style.display = 'none';
+    }
+  }
+
+  _status(msg, isError) {
+    const s = this._el('att-cam-status');
+    if (s) { s.textContent = msg || ''; s.style.color = isError ? '#8E2A1E' : '#8A94A0'; }
+  }
+
+  async _startCamera() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      this._status('This browser cannot open a camera. Use a phone or a modern browser — attendance cannot be marked without a live selfie.', true);
+      return;
+    }
+    try {
+      this._stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } },
+        audio: false
+      });
+      this._syncCamUI();
+    } catch (err) {
+      const msg = err && err.name === 'NotAllowedError'
+        ? 'Camera permission was denied. Allow camera access in your browser settings — attendance cannot be marked without a live selfie.'
+        : err && err.name === 'NotFoundError'
+          ? 'No camera was found on this device. Use your phone to mark attendance.'
+          : 'Could not start the camera: ' + (err && err.message ? err.message : err);
+      this._status(msg, true);
+    }
+  }
+
+  _capture() {
+    const video = this._el('att-video'), canvas = this._el('att-canvas');
+    if (!video.videoWidth) { this._status('Camera is still starting — try again in a second.', true); return; }
+    const w = Math.min(video.videoWidth, 1080);
+    const h = Math.round(video.videoHeight * (w / video.videoWidth));
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(video, 0, 0, w, h);
+    // Burn who + when into the pixels. The authoritative time is stamped by
+    // the server; this overlay makes the photo self-describing when someone
+    // scrolls the Drive folder months later.
+    const nameVal = (document.getElementById('a-name') || {}).value || '';
+    const stamp = (nameVal ? nameVal + '  ·  ' : '') +
+      new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    const bar = Math.max(40, Math.round(h * 0.075));
+    ctx.fillStyle = 'rgba(7,18,35,0.72)';
+    ctx.fillRect(0, h - bar, w, bar);
+    ctx.fillStyle = '#EDF1F6';
+    ctx.font = '600 ' + Math.round(bar * 0.42) + 'px Archivo, sans-serif';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(stamp, 16, h - bar / 2);
+    this._photo = canvas.toDataURL('image/jpeg', 0.85);
+    this._stopStream();
+    this._syncCamUI();
+  }
+
+  _gps() {
+    return new Promise((resolve) => {
+      if (!navigator.geolocation) return resolve('Not available');
+      const t = setTimeout(() => resolve('Not available'), 8000);
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          clearTimeout(t);
+          const c = pos.coords;
+          resolve(c.latitude.toFixed(6) + ', ' + c.longitude.toFixed(6) + ' (±' + Math.round(c.accuracy) + 'm)');
+        },
+        () => { clearTimeout(t); resolve('Not available'); },
+        { enableHighAccuracy: true, timeout: 7500, maximumAge: 60000 }
+      );
+    });
+  }
+
+  renderVals() {
+    return {
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      sending: this.state.sending,
+      error: this.state.error,
+      hasError: !!this.state.error,
+      btnLabel: this.state.sending ? 'Recording…' : 'Mark attendance',
+      recDate: this.state.recDate, recDay: this.state.recDay,
+      recTime: this.state.recTime, recType: this.state.recType,
+      camAction: () => { this._stream ? this._capture() : this._startCamera(); },
+      retake: () => { this._photo = null; this._startCamera(); },
+      again: () => { window.location.reload(); },
+      submit: async (e) => {
+        e.preventDefault();
+        if (this.state.sending) return;
+        const form = e.target;
+
+        if (!this._photo) {
+          this.setState({ error: 'A live selfie is required. Start the camera and capture one — the entry will not be registered without it.' });
+          requestAnimationFrame(() => this._syncCamUI());
+          return;
+        }
+        if (SCRIPT_URL.indexOf('REPLACE_WITH_') === 0) {
+          this.setState({ error: 'The attendance backend is not connected yet. Ask the administrator to complete the setup in apps-script/AttendanceHandler.gs.txt.' });
+          requestAnimationFrame(() => this._syncCamUI());
+          return;
+        }
+
+        this.setState({ sending: true, error: '' });
+        requestAnimationFrame(() => this._syncCamUI());
+        try {
+          const gps = await this._gps();
+          const body = new URLSearchParams();
+          for (const [k, v] of new FormData(form).entries()) {
+            if (typeof v === 'string') body.append(k, v);
+          }
+          body.append('gps', gps);
+          body.append('selfieBase64', this._photo.slice(this._photo.indexOf(',') + 1));
+
+          let json;
+          try {
+            const res = await fetch(SCRIPT_URL, { method: 'POST', body });
+            json = await res.json();
+          } catch (err) {
+            throw new Error('Could not reach the attendance server. Check your connection and try again.');
+          }
+          if (!json || !json.success) {
+            throw new Error((json && json.message) || 'Submission failed. Please try again.');
+          }
+          this._stopStream();
+          this.setState({
+            sent: true, sending: false,
+            recDate: json.date || '', recDay: json.day || '',
+            recTime: json.time || '', recType: json.type || 'Entry'
+          });
+        } catch (err) {
+          this.setState({ sending: false, error: err.message });
+          requestAnimationFrame(() => this._syncCamUI());
+        }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

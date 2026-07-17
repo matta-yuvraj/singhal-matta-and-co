@@ -151,6 +151,51 @@ it there and redeploy (see the warning above).
 
 `web3forms.js` is the previous backend, kept for reference. Nothing imports it.
 
+## Employee attendance (`/attendance` — unlisted)
+
+An internal register at `/attendance` (`Attendance.dc.html`). It is deliberately
+absent from the navigation, the sitemap and robots.txt — share the URL with staff
+directly. The page carries `noindex, nofollow`.
+
+Employees fill it twice daily (Time In on arrival, Time Out on leaving) with:
+name, place/client, remarks, and a **live selfie**. There is no file input on the
+page — the photo can only be captured from the camera stream via getUserMedia, so
+a previously clicked photo cannot be attached. The capture is watermarked with
+the name and local time, and the camera requires HTTPS (fine on Vercel and on
+localhost).
+
+**Anti-fraud model** (see `apps-script/AttendanceHandler.gs.txt` for details):
+
+- The **server stamps date, day and time** in IST. The browser never sends them,
+  so entries cannot be backdated or time-shifted.
+- An **access code**, stored only in the Apps Script, is required — without it
+  nothing is written. Change `ACCESS_CODE` before deploying; never commit it.
+- **One row per person per type per day** — a second "Time In" for the same name
+  on the same date is rejected.
+- All fields are re-validated server-side; the selfie must be a JPEG; values are
+  sanitised against spreadsheet formula injection; a hidden honeypot field
+  swallows bots; a script lock prevents race-condition duplicates.
+- Best-effort **GPS coordinates** are recorded (or "Not available"). The page
+  discloses to the employee that photo, time and location are being recorded.
+- Selfies land in a private **"Attendance Selfies"** Drive folder that is never
+  publicly shared. Links in the sheet open only for the script owner.
+
+**Honest limits:** the access code is shared, not per-person, so it identifies
+"someone from the firm", not which employee; and while the page offers no way to
+attach an old photo, a determined technical person could still craft a direct
+POST. The server checks make that unattractive, not impossible. For per-employee
+identity you would need real accounts (a different architecture).
+
+### Setup
+
+1. Create a **new** Google Sheet. Row 1, columns A–I:
+   `Date | Day | Time | Type | Name | Place / Client | Remarks | Selfie | Location`
+2. **Extensions → Apps Script**, paste `apps-script/AttendanceHandler.gs.txt`.
+3. **Change `ACCESS_CODE`** in the script, then Save.
+4. **Deploy → New deployment → Web app**, Execute as **Me**, access **Anyone**.
+5. Put the `/exec` URL into `SCRIPT_URL` in `Attendance.dc.html` and push.
+6. After any script edit: Manage deployments → ✏️ → New version → Deploy.
+
 ## Knowledge Bank updates
 
 `updates.js` renders the regulatory updates on the Home and Knowledge Bank pages.

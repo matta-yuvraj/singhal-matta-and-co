@@ -1,0 +1,166 @@
+/**
+ * ============================================================================
+ * Singhal Matta & Co. — Employee attendance → Google Sheet + Drive selfies
+ * ============================================================================
+ * Backend for the unlisted /attendance page. Each submission appends one row:
+ *
+ *   Date | Day | Time | Type | Name | Place / Client | Remarks | Selfie | Location
+ *
+ * SECURITY MODEL — read before editing
+ * ----------------------------------------------------------------------------
+ * 1. THE SERVER STAMPS DATE, DAY AND TIME. The browser never sends them, and
+ *    anything a browser did send would be ignored. An employee cannot mark
+ *    attendance for yesterday, or claim a 9:00 arrival at 11:30 — the row gets
+ *    the moment this script ran, in IST, full stop.
+ * 2. ACCESS_CODE lives HERE, server-side. The page never contains it. Anyone
+ *    without the code — bots, ex-employees, strangers who find the URL — gets
+ *    rejected before a single byte is written.
+ * 3. Every field is re-validated here. The page's own "required" checks are
+ *    convenience; a crafted POST that skips the page hits the same wall.
+ * 4. One row per person per type per day. A second "Time In" for the same name
+ *    on the same date is rejected, so nobody can bury a late arrival under a
+ *    fresher-looking duplicate.
+ * 5. Selfies go to a private Drive folder, NEVER shared "anyone with link".
+ *    Only the account that owns this script (and anyone it explicitly shares
+ *    the folder with) can open them. Employees' faces are personal data.
+ * 6. Cell values are sanitised against spreadsheet formula injection: a value
+ *    starting with = + - or @ is stored as text, not executed as a formula.
+ *
+ * ONE-TIME SETUP
+ * ----------------------------------------------------------------------------
+ * 1. Create a NEW Google Sheet (do not reuse the forms or knowledge-bank
+ *    sheets). Row 1 headers, A→I:
+ *      Date | Day | Time | Type | Name | Place / Client | Remarks | Selfie | Location
+ * 2. CHANGE ACCESS_CODE BELOW. Pick something employees can type daily but
+ *    outsiders can't guess. Share it with staff verbally, never publish it.
+ * 3. Extensions → Apps Script → delete starter code → paste this file → Save.
+ * 4. Deploy → New deployment → Web app → Execute as: Me / Access: Anyone.
+ *    Approve the consent screen (Advanced → Go to … (unsafe) is expected).
+ * 5. Copy the /exec URL into SCRIPT_URL near the top of Attendance.dc.html.
+ * 6. After ANY later edit here: Deploy → Manage deployments → ✏️ →
+ *    Version: New version → Deploy. Saving alone changes nothing live.
+ * ============================================================================
+ */
+
+const SHEET_NAME = "Sheet1";
+const ACCESS_CODE = "CHANGE-ME-BEFORE-DEPLOYING"; // ← employees type this daily
+const DRIVE_FOLDER_NAME = "Attendance Selfies";
+const TIMEZONE = "Asia/Kolkata";
+
+// Generous but firm caps — nothing legitimate comes close.
+const MAX_FIELD = 120;    // name, place
+const MAX_REMARKS = 600;
+const MAX_SELFIE_B64 = 2000000; // ~1.5MB decoded; the page sends ~300KB
+
+function doGet() {
+  return json({ ok: true, message: "Singhal Matta & Co. attendance endpoint is live." });
+}
+
+function doPost(e) {
+  try {
+    const p = (e && e.parameter) || {};
+
+    // Honeypot: the page ships a hidden "website" field no human can see.
+    // Bots fill it. Pretend success so they don't adapt, write nothing.
+    if (p.website) return json({ success: true });
+
+    if (String(p.accessCode || "") !== ACCESS_CODE) {
+      return json({ success: false, message: "Invalid access code." });
+    }
+
+    const name = clean(p.name, MAX_FIELD);
+    const place = clean(p.place, MAX_FIELD);
+    const remarks = clean(p.remarks, MAX_REMARKS);
+    const type = String(p.entryType || "");
+
+    if (!name || !place || !remarks) {
+      return json({ success: false, message: "Every field is required — name, place, remarks and selfie." });
+    }
+    if (type !== "Time In" && type !== "Time Out") {
+      return json({ success: false, message: "Choose Time In or Time Out." });
+    }
+
+    const selfieB64 = String(p.selfieBase64 || "");
+    if (!selfieB64) {
+      return json({ success: false, message: "A live selfie is required." });
+    }
+    if (selfieB64.length > MAX_SELFIE_B64) {
+      return json({ success: false, message: "Selfie image is too large." });
+    }
+    // JPEG magic bytes are FF D8 FF → base64 "/9j/". The page always sends
+    // canvas JPEG output, so anything else did not come from the page.
+    if (selfieB64.indexOf("/9j/") !== 0) {
+      return json({ success: false, message: "Selfie must be a camera capture from the attendance page." });
+    }
+
+    const now = new Date();
+    const date = Utilities.formatDate(now, TIMEZONE, "dd MMM yyyy");
+    const day = Utilities.formatDate(now, TIMEZONE, "EEEE");
+    const time = Utilities.formatDate(now, TIMEZONE, "HH:mm:ss");
+
+    // Serialise writers so two simultaneous submissions can't both pass the
+    // duplicate check and both append.
+    const lock = LockService.getScriptLock();
+    lock.waitLock(10000);
+    try {
+      const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+      if (!sheet) throw new Error('No tab named "' + SHEET_NAME + '" in this spreadsheet.');
+
+      // One row per person per type per day (case/space-insensitive on name).
+      const rows = sheet.getDataRange().getValues();
+      const nameKey = norm(name);
+      for (let i = 1; i < rows.length; i++) {
+        if (String(rows[i][0]) === date && String(rows[i][3]) === type && norm(rows[i][4]) === nameKey) {
+          return json({ success: false, message: type + " is already recorded for " + name + " today (" + date + ")." });
+        }
+      }
+
+      const selfieUrl = saveSelfie(selfieB64, date + " " + time + " — " + name + " — " + type + ".jpg");
+
+      sheet.appendRow([date, day, time, type, name, place, remarks, selfieUrl, clean(p.gps, MAX_FIELD) || "Not available"]);
+
+      // Echo the server-stamped values so the page can show the employee
+      // exactly what was recorded — the numbers on screen ARE the row.
+      return json({ success: true, date: date, day: day, time: time, type: type });
+    } finally {
+      lock.releaseLock();
+    }
+  } catch (err) {
+    return json({ success: false, message: String(err) });
+  }
+}
+
+/** Decodes the selfie into the private Drive folder and returns its URL. */
+function saveSelfie(b64, filename) {
+  const folder = getOrCreateFolder(DRIVE_FOLDER_NAME);
+  const blob = Utilities.newBlob(Utilities.base64Decode(b64), "image/jpeg", filename);
+  // Deliberately NOT shared. The folder owner opens links from the sheet;
+  // nobody else can, which is exactly right for photos of employees' faces.
+  return folder.createFile(blob).getUrl();
+}
+
+function getOrCreateFolder(name) {
+  const folders = DriveApp.getFoldersByName(name);
+  return folders.hasNext() ? folders.next() : DriveApp.createFolder(name);
+}
+
+/**
+ * Trims, caps length, and defuses spreadsheet formula injection: a leading
+ * = + - or @ would otherwise execute as a formula when the sheet is opened.
+ * The apostrophe stores it as literal text.
+ */
+function clean(s, max) {
+  s = String(s || "").trim().slice(0, max);
+  return /^[=+\-@]/.test(s) ? "'" + s : s;
+}
+
+/** Comparison key for the duplicate check: case- and whitespace-insensitive. */
+function norm(s) {
+  return String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
+}
+
+function json(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(
+    ContentService.MimeType.JSON
+  );
+}

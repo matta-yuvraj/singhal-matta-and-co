@@ -15,6 +15,7 @@
     { "source": "/kb-utilities", "destination": "/KB-Utilities.dc.html" },
     { "source": "/kb-calculators", "destination": "/KB-Calculators.dc.html" },
     { "source": "/careers", "destination": "/Careers.dc.html" },
+    { "source": "/attendance", "destination": "/Attendance.dc.html" },
     { "source": "/contact", "destination": "/Contact.dc.html" },
     { "source": "/disclaimer", "destination": "/Disclaimer.dc.html" }
   ],
