@@ -28,53 +28,53 @@
     </sc-if>
   </div>
   <div id="sm-navbar" style="background:rgba(255,255,255,0.98);backdrop-filter:blur(8px);border-bottom:1px solid #E7E2D8;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;gap:24px;transition:box-shadow .35s ease,padding .35s ease">
-    <a href="Home.dc.html" style="display:block;flex-shrink:0">
+    <a href="/" style="display:block;flex-shrink:0">
       <div style="font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:#0B1B2E;line-height:1.15">Singhal Matta &amp; Co.</div>
       <div style="font-size:9.5px;letter-spacing:0.26em;text-transform:uppercase;color:#A8823F;margin-top:4px;font-weight:600">Chartered Accountants · Est. 1973</div>
     </a>
     <sc-if value="{{ desktop }}" hint-placeholder-val="{{ true }}">
       <nav style="display:flex;align-items:center;gap:26px">
-        <a href="Home.dc.html" style="font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:600;color:#33404E;padding:8px 0;border-bottom:2px solid {{ uHome }}">Home</a>
-        <a href="About.dc.html" style="font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:600;color:#33404E;padding:8px 0;border-bottom:2px solid {{ uAbout }}">About Us</a>
-        <a href="Team.dc.html" style="font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:600;color:#33404E;padding:8px 0;border-bottom:2px solid {{ uTeam }}">Our Team</a>
+        <a href="/" style="font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:600;color:#33404E;padding:8px 0;border-bottom:2px solid {{ uHome }}">Home</a>
+        <a href="/about" style="font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:600;color:#33404E;padding:8px 0;border-bottom:2px solid {{ uAbout }}">About Us</a>
+        <a href="/team" style="font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:600;color:#33404E;padding:8px 0;border-bottom:2px solid {{ uTeam }}">Our Team</a>
         <div style="position:relative" onMouseEnter="{{ ddEnter }}" onMouseLeave="{{ ddLeave }}">
-          <a href="Services.dc.html" style="font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:600;color:#33404E;padding:8px 0;border-bottom:2px solid {{ uServices }};display:inline-flex;align-items:center;gap:6px">Services<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></a>
+          <a href="/services" style="font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:600;color:#33404E;padding:8px 0;border-bottom:2px solid {{ uServices }};display:inline-flex;align-items:center;gap:6px">Services<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></a>
           <sc-if value="{{ dd }}" hint-placeholder-val="{{ false }}">
             <div style="position:absolute;top:100%;left:-20px;padding-top:8px;z-index:1200">
               <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;box-shadow:0 24px 48px rgba(7,18,35,0.14);min-width:280px;padding:10px 0">
-                <a href="Services.dc.html#audit" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Audit &amp; Assurance</a>
-                <a href="Services.dc.html#income-tax" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Income Tax</a>
-                <a href="Services.dc.html#gst" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">GST &amp; Indirect Taxes</a>
-                <a href="Services.dc.html#corporate-services" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Corporate Services</a>
-                <a href="Services.dc.html#corporate-finance" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Corporate Finance</a>
-                <a href="Services.dc.html#non-residents" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Services for Non-Residents</a>
-                <a href="Services.dc.html#accounting" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Accounting Services</a>
-                <a href="Services.dc.html#payroll" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Payroll</a>
-                <a href="Services.dc.html#tds" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">TDS</a>
-                <a href="Services.dc.html#governance" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Corporate Governance</a>
+                <a href="/services#audit" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Audit &amp; Assurance</a>
+                <a href="/services#income-tax" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Income Tax</a>
+                <a href="/services#gst" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">GST &amp; Indirect Taxes</a>
+                <a href="/services#corporate-services" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Corporate Services</a>
+                <a href="/services#corporate-finance" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Corporate Finance</a>
+                <a href="/services#non-residents" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Services for Non-Residents</a>
+                <a href="/services#accounting" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Accounting Services</a>
+                <a href="/services#payroll" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Payroll</a>
+                <a href="/services#tds" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">TDS</a>
+                <a href="/services#governance" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Corporate Governance</a>
               </div>
             </div>
           </sc-if>
         </div>
 <div style="position:relative" onMouseEnter="{{ ddEnter2 }}" onMouseLeave="{{ ddLeave2 }}">
-          <a href="Knowledge Bank.dc.html" style="font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:600;color:#33404E;padding:8px 0;border-bottom:2px solid {{ uKnowledge }};display:inline-flex;align-items:center;gap:6px">Knowledge Bank<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></a>
+          <a href="/knowledge-bank" style="font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:600;color:#33404E;padding:8px 0;border-bottom:2px solid {{ uKnowledge }};display:inline-flex;align-items:center;gap:6px">Knowledge Bank<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"></path></svg></a>
           <sc-if value="{{ dd2 }}" hint-placeholder-val="{{ false }}">
             <div style="position:absolute;top:100%;left:-20px;padding-top:8px;z-index:1200">
               <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;box-shadow:0 24px 48px rgba(7,18,35,0.14);min-width:240px;padding:10px 0">
-                <a href="Knowledge Bank.dc.html" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Overview &amp; Bulletins</a>
-                <a href="KB Calculators.dc.html" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Calculators</a>
-                <a href="KB Utilities.dc.html" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Utilities</a>
-                <a href="KB Links.dc.html" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Links</a>
-                <a href="KB Acts.dc.html" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Acts</a>
-                <a href="KB Rules.dc.html" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Rules</a>
-                <a href="KB Forms.dc.html" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Forms</a>
+                <a href="/knowledge-bank" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Overview &amp; Bulletins</a>
+                <a href="/kb-calculators" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Calculators</a>
+                <a href="/kb-utilities" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Utilities</a>
+                <a href="/kb-links" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Links</a>
+                <a href="/kb-acts" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Acts</a>
+                <a href="/kb-rules" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Rules</a>
+                <a href="/kb-forms" style="display:block;padding:10px 24px;font-size:13.5px;color:#33404E" style-hover="background:#F6F4EF;color:#0B1B2E">Forms</a>
               </div>
             </div>
           </sc-if>
         </div>
-        <a href="Careers.dc.html" style="font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:600;color:#33404E;padding:8px 0;border-bottom:2px solid {{ uCareers }}">Careers</a>
-        <a href="Contact.dc.html" style="font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:600;color:#33404E;padding:8px 0;border-bottom:2px solid {{ uContact }}">Contact Us</a>
-        <a href="Contact.dc.html#enquire" style="background:#C9A45C;color:#0B1B2E;font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:700;padding:13px 26px;display:inline-block" style-hover="background:#B8934B;color:#0B1B2E;transform:translateY(-3px);box-shadow:0 14px 28px rgba(11,27,46,0.22)">Enquire Now</a>
+        <a href="/careers" style="font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:600;color:#33404E;padding:8px 0;border-bottom:2px solid {{ uCareers }}">Careers</a>
+        <a href="/contact" style="font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:600;color:#33404E;padding:8px 0;border-bottom:2px solid {{ uContact }}">Contact Us</a>
+        <a href="/contact#enquire" style="background:#C9A45C;color:#0B1B2E;font-size:12px;letter-spacing:0.13em;text-transform:uppercase;font-weight:700;padding:13px 26px;display:inline-block" style-hover="background:#B8934B;color:#0B1B2E;transform:translateY(-3px);box-shadow:0 14px 28px rgba(11,27,46,0.22)">Enquire Now</a>
       </nav>
     </sc-if>
     <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
@@ -85,14 +85,14 @@
   </div>
   <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
     <div style="background:#FFFFFF;border-bottom:1px solid #E7E2D8;padding:12px 5vw 28px;display:flex;flex-direction:column;gap:2px;box-shadow:0 24px 48px rgba(7,18,35,0.1)">
-      <a href="Home.dc.html" style="font-size:14px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#0B1B2E;padding:13px 0;border-bottom:1px solid #F0EBE0">Home</a>
-      <a href="About.dc.html" style="font-size:14px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#0B1B2E;padding:13px 0;border-bottom:1px solid #F0EBE0">About Us</a>
-      <a href="Team.dc.html" style="font-size:14px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#0B1B2E;padding:13px 0;border-bottom:1px solid #F0EBE0">Our Team</a>
-      <a href="Services.dc.html" style="font-size:14px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#0B1B2E;padding:13px 0;border-bottom:1px solid #F0EBE0">Services</a>
-      <a href="Knowledge Bank.dc.html" style="font-size:14px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#0B1B2E;padding:13px 0;border-bottom:1px solid #F0EBE0">Knowledge Bank</a>
-      <a href="Careers.dc.html" style="font-size:14px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#0B1B2E;padding:13px 0;border-bottom:1px solid #F0EBE0">Careers</a>
-      <a href="Contact.dc.html" style="font-size:14px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#0B1B2E;padding:13px 0;border-bottom:1px solid #F0EBE0">Contact Us</a>
-      <a href="Contact.dc.html#enquire" style="background:#C9A45C;color:#0B1B2E;font-size:13px;letter-spacing:0.13em;text-transform:uppercase;font-weight:700;padding:15px 26px;margin-top:18px;text-align:center" style-hover="background:#B8934B;color:#0B1B2E;transform:translateY(-3px);box-shadow:0 14px 28px rgba(11,27,46,0.22)">Enquire Now</a>
+      <a href="/" style="font-size:14px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#0B1B2E;padding:13px 0;border-bottom:1px solid #F0EBE0">Home</a>
+      <a href="/about" style="font-size:14px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#0B1B2E;padding:13px 0;border-bottom:1px solid #F0EBE0">About Us</a>
+      <a href="/team" style="font-size:14px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#0B1B2E;padding:13px 0;border-bottom:1px solid #F0EBE0">Our Team</a>
+      <a href="/services" style="font-size:14px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#0B1B2E;padding:13px 0;border-bottom:1px solid #F0EBE0">Services</a>
+      <a href="/knowledge-bank" style="font-size:14px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#0B1B2E;padding:13px 0;border-bottom:1px solid #F0EBE0">Knowledge Bank</a>
+      <a href="/careers" style="font-size:14px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#0B1B2E;padding:13px 0;border-bottom:1px solid #F0EBE0">Careers</a>
+      <a href="/contact" style="font-size:14px;letter-spacing:0.1em;text-transform:uppercase;font-weight:600;color:#0B1B2E;padding:13px 0;border-bottom:1px solid #F0EBE0">Contact Us</a>
+      <a href="/contact#enquire" style="background:#C9A45C;color:#0B1B2E;font-size:13px;letter-spacing:0.13em;text-transform:uppercase;font-weight:700;padding:15px 26px;margin-top:18px;text-align:center" style-hover="background:#B8934B;color:#0B1B2E;transform:translateY(-3px);box-shadow:0 14px 28px rgba(11,27,46,0.22)">Enquire Now</a>
     </div>
   </sc-if>
 </div>

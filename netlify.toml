@@ -1,0 +1,128 @@
+# Netlify configuration — Singhal Matta & Co.
+#
+# The site is plain static files. Pages are assembled in the browser by
+# support.js, so there is nothing to compile: Netlify just serves this folder.
+
+[build]
+  publish = "."
+  command = ""
+
+# ---------------------------------------------------------------------------
+# Clean URLs
+#
+# Pages keep their ".dc.html" filenames on disk because support.js resolves
+# components ("Site Header.dc.html", "Site Footer.dc.html") relative to the
+# page URL — the files must stay flat at the root and keep those names.
+# These are 200-rewrites, not redirects: the tidy path is what the visitor
+# sees, and the file is served in place. Every page's <link rel="canonical">
+# points at the clean path, so search engines index only these URLs.
+#
+# All clean paths are single-segment for a reason: a nested path like
+# /kb/acts would make the browser resolve "./Site Header.dc.html" against
+# /kb/, and the component fetch would 404.
+# ---------------------------------------------------------------------------
+
+[[redirects]]
+  from = "/"
+  to = "/Home.dc.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/About.dc.html"
+  status = 200
+
+[[redirects]]
+  from = "/services"
+  to = "/Services.dc.html"
+  status = 200
+
+[[redirects]]
+  from = "/team"
+  to = "/Team.dc.html"
+  status = 200
+
+[[redirects]]
+  from = "/knowledge-bank"
+  to = "/Knowledge Bank.dc.html"
+  status = 200
+
+[[redirects]]
+  from = "/kb-acts"
+  to = "/KB Acts.dc.html"
+  status = 200
+
+[[redirects]]
+  from = "/kb-rules"
+  to = "/KB Rules.dc.html"
+  status = 200
+
+[[redirects]]
+  from = "/kb-forms"
+  to = "/KB Forms.dc.html"
+  status = 200
+
+[[redirects]]
+  from = "/kb-links"
+  to = "/KB Links.dc.html"
+  status = 200
+
+[[redirects]]
+  from = "/kb-utilities"
+  to = "/KB Utilities.dc.html"
+  status = 200
+
+[[redirects]]
+  from = "/kb-calculators"
+  to = "/KB Calculators.dc.html"
+  status = 200
+
+[[redirects]]
+  from = "/careers"
+  to = "/Careers.dc.html"
+  status = 200
+
+[[redirects]]
+  from = "/contact"
+  to = "/Contact.dc.html"
+  status = 200
+
+[[redirects]]
+  from = "/disclaimer"
+  to = "/Disclaimer.dc.html"
+  status = 200
+
+# Anything else renders the branded 404 rather than Netlify's default.
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+
+# ---------------------------------------------------------------------------
+# Headers
+# ---------------------------------------------------------------------------
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "geolocation=(), camera=(), microphone=(), interest-cohort=()"
+
+# HTML is revalidated every time: pages are edited in place, and a stale
+# header or footer would be served to everyone until the cache expired.
+[[headers]]
+  for = "/*.dc.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/support.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/uploads/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

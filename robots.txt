@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Note: the underlying "*.dc.html" files are deliberately left crawlable.
+# support.js fetches "Site Header.dc.html" and "Site Footer.dc.html" at render
+# time, so blocking them would strip the navigation out of the page Google
+# renders. Duplicate content is handled by <link rel="canonical"> on every
+# page, which points at the clean URL.
+
+Sitemap: https://singhalmatta.com/sitemap.xml
