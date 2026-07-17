@@ -1,0 +1,53 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "cleanUrls": false,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/", "destination": "/Home.dc.html" },
+    { "source": "/about", "destination": "/About.dc.html" },
+    { "source": "/services", "destination": "/Services.dc.html" },
+    { "source": "/team", "destination": "/Team.dc.html" },
+    { "source": "/knowledge-bank", "destination": "/Knowledge-Bank.dc.html" },
+    { "source": "/kb-acts", "destination": "/KB-Acts.dc.html" },
+    { "source": "/kb-rules", "destination": "/KB-Rules.dc.html" },
+    { "source": "/kb-forms", "destination": "/KB-Forms.dc.html" },
+    { "source": "/kb-links", "destination": "/KB-Links.dc.html" },
+    { "source": "/kb-utilities", "destination": "/KB-Utilities.dc.html" },
+    { "source": "/kb-calculators", "destination": "/KB-Calculators.dc.html" },
+    { "source": "/careers", "destination": "/Careers.dc.html" },
+    { "source": "/contact", "destination": "/Contact.dc.html" },
+    { "source": "/disclaimer", "destination": "/Disclaimer.dc.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), camera=(), microphone=()"
+        }
+      ]
+    },
+    {
+      "source": "/:page(.*).dc.html",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/support.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/uploads/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}

@@ -9,8 +9,8 @@
 .idea/
 *.swp
 
-# Netlify
-.netlify/
+# Vercel
+.vercel/
 
 # Logs
 *.log
