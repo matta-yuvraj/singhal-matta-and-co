@@ -23,7 +23,7 @@
 // ============================================================================
 
 // Paste your Google Sheet ID here (from its URL) to switch on live mode.
-export const SHEET_ID = "";
+export const SHEET_ID = "1YbgalSC3jfzI0cTnb1CyQGdJv600vOoR_M-V4QGL-4s";
 
 export const CATEGORIES = ["All", "GST", "Income Tax", "Accountancy", "FEMA", "ROC", "ICAI"];
 
@@ -41,8 +41,19 @@ export async function getUpdates() {
       .map((r) => {
         const c = r.c || [];
         const val = (i) => (c[i] && c[i].v != null ? String(c[i].v) : "");
+        // Sheets parses the fetcher's "17 Jul 2026" into a real date, and gviz
+        // then reports that cell's raw value as the string "Date(2026,6,17)" —
+        // which is what the page printed. The display text lives in `f`.
+        // Only the date column reads `f`: for a link cell `f` can be the
+        // anchor's display text rather than its URL.
+        const dateVal = () => {
+          const cell = c[0];
+          if (!cell) return "";
+          if (cell.f != null) return String(cell.f);
+          return cell.v != null ? String(cell.v) : "";
+        };
         return {
-          date: val(0),
+          date: dateVal(),
           category: val(1),
           title: val(2),
           summary: val(3),

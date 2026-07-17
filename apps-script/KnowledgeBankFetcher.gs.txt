@@ -3,8 +3,12 @@
  * Singhal Matta & Co. — Knowledge Bank auto-updater (Google Apps Script)
  * ============================================================================
  * WHAT THIS DOES
- * Runs on a timer (every 2–3 hours) entirely inside Google's infrastructure —
- * no server, no hosting account, nothing to keep running. Each run:
+ * Runs on a timer entirely inside Google's infrastructure — no server, no
+ * hosting account, nothing to keep running. The interval is set by the trigger
+ * you create in the Apps Script UI, not by this file (currently every 6 hours).
+ * Note that updates.js separately refetches the Sheet every 2 hours while a
+ * page is left open; the two intervals are unrelated and need not agree.
+ * Each run:
  *   1. Fetches official RSS feeds (RBI + PIB Finance Ministry wing).
  *   2. Tags each item into a category (GST / Income Tax / Accountancy /
  *      FEMA / ROC / ICAI) by keyword matching.
@@ -164,7 +168,10 @@ const KEYWORD_MAP = [
 // RBI ships its daily market plumbing through the same feed as real regulatory
 // notifications. None of it is advisory-relevant to the firm's clients, and
 // left in it drowns out everything else — it was 20 of 25 rows.
-const ROUTINE = /(auction result|weekly statistical supplement|money market operation|treasury bill|government stock|sale\/purchase|rbi bulletin|underwriting commission)/i;
+// "auction" is matched on its own: the first live run still let through
+// "Auction of State Government Securities" and a VRR auction result, because
+// only the exact phrase "auction result" was listed.
+const ROUTINE = /(\bauction\b|weekly statistical supplement|money market operation|treasury bill|government stock|sale\/purchase|rbi bulletin|underwriting commission|premature redemption)/i;
 
 function runUpdate() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -287,7 +294,9 @@ function stripHtml(s) {
  * 07/13/2026 - 14:27" — before the real text begins. Both are stripped.
  */
 function cleanSummary(title, rawDesc) {
-  let s = stripHtml(rawDesc).replace(/&nbsp;?/gi, " ").replace(/\s+/g, " ").trim();
+  // Decode AFTER stripping tags: RBI's bodies carry "&amp;" inside real text
+  // ("F.No.4(4)-B(W&amp;M)/2020"), which reached the website verbatim.
+  let s = decodeEntities(stripHtml(rawDesc)).replace(/\s+/g, " ").trim();
   if (title && s.indexOf(title) === 0) s = s.slice(title.length).trim();
   s = s.replace(/^admin\s+\w{3},\s*[\d/]+\s*-\s*[\d:]+\s*/i, "").trim();
   return s.slice(0, 260);
