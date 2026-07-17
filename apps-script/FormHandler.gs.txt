@@ -2,79 +2,117 @@
  * ============================================================================
  * Singhal Matta & Co. — Form submissions → Google Sheet + Email (FREE)
  * ============================================================================
- * Replaces Web3Forms. Runs entirely free on Google's servers — handles
- * Enquiry, Contact, and Careers forms (including résumé file uploads).
+ * Handles the Enquiry (Home), Contact and Careers forms, including résumé
+ * uploads. Runs entirely on Google's free tier — no server, no subscription.
  *
- * ONE-TIME SETUP
- * 1. Go to sheets.google.com → create a blank sheet. Name it "Form Submissions".
- * 2. In Row 1 add headers: Date | Form | Name | Email | Phone | Subject | Message | Extra | ResumeLink
- * 3. Extensions → Apps Script. Delete starter code, paste this ENTIRE file, Save.
- * 4. Click Deploy → New deployment → gear icon → select "Web app".
- *      Execute as: Me
- *      Who has access: Anyone
- *    Click Deploy → Authorize (approve the permissions prompt).
- * 5. Copy the "Web app URL" it gives you (ends in /exec).
- * 6. Send me that URL — I'll paste it into forms.js in the website so all
- *    three forms (Enquiry, Contact, Careers) submit here instead of Web3Forms.
+ * SETUP — see the "Google Sheets form backend" section of README.md for the
+ * full walkthrough. In short:
+ *   1. Create a Google Sheet, note its tab name (default "Sheet1").
+ *   2. Row 1 headers: Date | Form | Name | Email | Phone | Subject | Message | Extra | ResumeLink
+ *   3. Extensions → Apps Script → paste this whole file → Save.
+ *   4. Deploy → New deployment → Web app.
+ *        Execute as: Me
+ *        Who has access: Anyone
+ *   5. Copy the Web app URL (ends in /exec) into SCRIPT_URL in forms.js.
  *
- * WHAT IT DOES ON EACH SUBMISSION
- *   - Appends a row to the Sheet with all field data.
- *   - If a résumé file was uploaded, saves it to a Google Drive folder
- *     ("Career Applications") and stores a link in the sheet.
- *   - Sends an email to EMAIL_TO with all the submitted details.
+ * HOW THE RÉSUMÉ ARRIVES
+ * ----------------------------------------------------------------------------
+ * Apps Script's doPost CANNOT read multipart file uploads — the event object
+ * has no `files` property (it exposes only parameter, parameters, postData,
+ * queryString, pathInfo and contentLength). An earlier version of this file
+ * checked `e.files.resume`, which is always undefined, so résumés were silently
+ * dropped.
+ *
+ * Instead, forms.js base64-encodes the file in the browser and sends it as
+ * ordinary text fields: resumeBase64, resumeName, resumeMime. This file decodes
+ * them back into a real Drive file. The request is sent as
+ * application/x-www-form-urlencoded so it stays a CORS "simple request" —
+ * Apps Script does not answer preflight OPTIONS, so sending JSON would fail.
  * ============================================================================
  */
 
-const SHEET_NAME = "Sheet1"; // change if your tab is named differently
+const SHEET_NAME = "Sheet1"; // the TAB name inside the spreadsheet, not the file name
 const EMAIL_TO = "paritysportsservices@gmail.com";
 const DRIVE_FOLDER_NAME = "Career Applications";
+
+/**
+ * Lets you confirm the deployment is live: open the /exec URL in a browser and
+ * you should see {"ok":true,...} rather than an error page.
+ */
+function doGet() {
+  return json({ ok: true, message: "Singhal Matta & Co. form endpoint is live." });
+}
 
 function doPost(e) {
   try {
     const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
-    const params = e.parameter || {};
+    if (!sheet) {
+      throw new Error('No tab named "' + SHEET_NAME + '" in this spreadsheet.');
+    }
+
+    const params = (e && e.parameter) || {};
     const formType = params.formType || "Website Form";
 
     let resumeLink = "";
-    if (e.files && e.files.resume) {
-      const file = e.files.resume;
-      const folder = getOrCreateFolder(DRIVE_FOLDER_NAME);
-      const blob = Utilities.newBlob(
-        Utilities.base64Decode(file.bytes), file.mimeType, file.name
-      );
-      const saved = folder.createFile(blob);
-      resumeLink = saved.getUrl();
+    if (params.resumeBase64) {
+      resumeLink = saveResume(params, formType);
     }
 
-    const row = [
+    // The base64 blob is ~1.4MB of text. It must not reach the sheet: a cell
+    // holds at most 50,000 characters, and appendRow would throw.
+    const extra = {};
+    Object.keys(params).forEach(function (k) {
+      if (k !== "resumeBase64") extra[k] = params[k];
+    });
+
+    sheet.appendRow([
       new Date(),
       formType,
-      params.name || (params.firstName ? params.firstName + " " + (params.lastName || "") : ""),
+      params.name ||
+        (params.firstName
+          ? params.firstName + " " + (params.lastName || "")
+          : ""),
       params.email || "",
       params.phone || params.mobile || "",
       params.subject || params.position || "",
       params.message || params.comments || "",
-      JSON.stringify(params),
+      JSON.stringify(extra),
       resumeLink
-    ];
-    sheet.appendRow(row);
+    ]);
 
-    sendNotification(formType, params, resumeLink);
+    sendNotification(formType, extra, resumeLink);
 
-    return ContentService.createTextOutput(JSON.stringify({ success: true }))
-      .setMimeType(ContentService.MimeType.JSON);
+    return json({ success: true });
   } catch (err) {
-    return ContentService.createTextOutput(JSON.stringify({ success: false, message: String(err) }))
-      .setMimeType(ContentService.MimeType.JSON);
+    return json({ success: false, message: String(err) });
   }
 }
 
-function sendNotification(formType, p, resumeLink) {
-  const lines = [];
-  lines.push("New submission: " + formType);
-  lines.push("");
-  Object.keys(p).forEach((k) => lines.push(k + ": " + p[k]));
-  if (resumeLink) lines.push("Resume: " + resumeLink);
+/** Decodes the base64 résumé into Drive and returns a link to it. */
+function saveResume(params, formType) {
+  const folder = getOrCreateFolder(DRIVE_FOLDER_NAME);
+  const blob = Utilities.newBlob(
+    Utilities.base64Decode(params.resumeBase64),
+    params.resumeMime || "application/octet-stream",
+    params.resumeName || formType + " resume"
+  );
+  const saved = folder.createFile(blob);
+
+  // Deliberately NOT shared publicly — a résumé is personal data, and
+  // "anyone with the link" would expose it to anyone who saw the sheet.
+  // The file is owned by whichever account runs this script, so that account
+  // can always open it. If EMAIL_TO is a *different* account, share the
+  // "Career Applications" folder with that address once, in Drive.
+  return saved.getUrl();
+}
+
+function sendNotification(formType, fields, resumeLink) {
+  const lines = ["New submission: " + formType, ""];
+  Object.keys(fields).forEach(function (k) {
+    if (k !== "formType") lines.push(k + ": " + fields[k]);
+  });
+  if (resumeLink) lines.push("", "Resume: " + resumeLink);
+
   MailApp.sendEmail({
     to: EMAIL_TO,
     subject: "Website — " + formType + " — Singhal Matta & Co.",
@@ -85,4 +123,10 @@ function sendNotification(formType, p, resumeLink) {
 function getOrCreateFolder(name) {
   const folders = DriveApp.getFoldersByName(name);
   return folders.hasNext() ? folders.next() : DriveApp.createFolder(name);
+}
+
+function json(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(
+    ContentService.MimeType.JSON
+  );
 }

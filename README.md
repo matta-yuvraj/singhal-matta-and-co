@@ -92,22 +92,64 @@ and the component fetch would 404.
 
 Unmatched paths serve `404.html`, which Vercel picks up automatically.
 
-## Forms
+## Google Sheets form backend
 
 The enquiry (Home), Contact and Careers forms all call `sendEnquiry()` from
-`forms.js`, which delegates to **Web3Forms** (`web3forms.js`). Submissions are
-emailed; there is no server to maintain.
+`forms.js`, which posts to a **Google Apps Script Web App**
+(`apps-script/FormHandler.gs.txt`). Each submission appends a row to a Google
+Sheet, saves any résumé to Drive, and emails the details. It runs on Google's
+free tier, with no attachment limits.
 
-> **Known limitation — résumé uploads.** The Careers form has a file input, and
-> Web3Forms' free tier does not deliver attachments. Applications will arrive, but
-> the attached résumé may not. If that matters, switch to the Google Apps Script
-> backend described in `apps-script/FormHandler.gs.txt` — it writes each submission
-> to a Google Sheet and saves résumés to Drive. Deploy it as a Web App, then
-> re-export its `sendEnquiry` from `forms.js` in place of the Web3Forms line.
+### One-time setup
 
-To change where mail is delivered, create a new key at
-[web3forms.com](https://web3forms.com) against the destination inbox and update
-`ACCESS_KEY` in `web3forms.js`.
+1. **Create the Sheet.** At [sheets.google.com](https://sheets.google.com) create a
+   blank spreadsheet and name it something like *Form Submissions*. Leave the tab
+   named `Sheet1` — that name is what `SHEET_NAME` in the script looks for.
+2. **Add the header row.** In row 1, one per column:
+   `Date | Form | Name | Email | Phone | Subject | Message | Extra | ResumeLink`
+3. **Paste the script.** In the Sheet: **Extensions → Apps Script**. Delete the
+   starter `function myFunction() {}`, paste the whole of
+   `apps-script/FormHandler.gs.txt`, and save.
+4. **Deploy it.** **Deploy → New deployment → ⚙️ → Web app**, then set
+   **Execute as: Me** and **Who has access: Anyone**. Both matter: *Me* lets the
+   script write to your Sheet and Drive, and *Anyone* lets the website post to it.
+   Click **Deploy** and approve the permission prompt (the "gtxxxxx has not been
+   verified" screen is expected for your own script — **Advanced → Go to … (unsafe)**).
+5. **Wire it up.** Copy the **Web app URL** (it ends in `/exec`) and paste it into
+   `SCRIPT_URL` at the top of `forms.js`. Commit and push; Vercel redeploys.
+
+Open the `/exec` URL in a browser to check it's live — you should see
+`{"ok":true,...}` from the script's `doGet`.
+
+> **Re-deploy after every script edit.** Apps Script serves the last *deployed*
+> version, not the saved one. After changing the script use
+> **Deploy → Manage deployments → ✏️ → Version: New version → Deploy**, keeping
+> the same URL. Editing without redeploying is the usual reason a change appears
+> to do nothing.
+
+### How the résumé gets through
+
+Apps Script's `doPost` **cannot read multipart file uploads** — the event object
+has no `files` property, only `parameter`, `parameters`, `postData`, `queryString`,
+`pathInfo` and `contentLength`. So `forms.js` base64-encodes the file in the
+browser and sends it as ordinary text fields (`resumeBase64`, `resumeName`,
+`resumeMime`); the script decodes them back into a real Drive file.
+
+The request goes as `application/x-www-form-urlencoded` on purpose. Apps Script
+never answers a preflight `OPTIONS`, so the request has to stay a CORS "simple
+request" — sending JSON would fail in the browser before it was ever transmitted.
+
+Résumés are saved to a **Career Applications** folder in the Drive of whichever
+account owns the script, and are deliberately *not* shared publicly — they're
+personal data. If `EMAIL_TO` in the script is a different account from the owner,
+share that folder with it once so the links in the emails open.
+
+### Changing the destination
+
+`EMAIL_TO` at the top of `FormHandler.gs.txt` sets where notifications go. Change
+it there and redeploy (see the warning above).
+
+`web3forms.js` is the previous backend, kept for reference. Nothing imports it.
 
 ## Knowledge Bank updates
 
@@ -124,8 +166,8 @@ To change where mail is delivered, create a new key at
 ```
 *.dc.html            the 14 pages, plus Site-Header / Site-Footer (components)
 support.js           the runtime that renders the custom tags — required by every page
-forms.js             form entry point; delegates to web3forms.js
-web3forms.js         Web3Forms delivery + access key
+forms.js             form entry point; posts to the Apps Script Web App
+web3forms.js         previous Web3Forms backend — kept for reference, unused
 updates.js           Knowledge Bank updates (static list, or live from a Sheet)
 apps-script/         optional Google Apps Script backends (forms, updates fetcher)
 vercel.json          clean-URL rewrites, security headers, caching
