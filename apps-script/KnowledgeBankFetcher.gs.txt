@@ -11,12 +11,29 @@
  *   3. Appends new items (skipping ones already saved) to a Google Sheet.
  * The website reads that Sheet live (published as JSON) — see updates.js.
  *
- * ⚠️ WHY NOT A DIRECT ICAI / GST / INCOME-TAX FEED
- * The GST portal, Income Tax e-filing site, MCA and ICAI do not publish a
- * reliable public RSS feed. PIB's Finance Ministry wing (reg=3) carries
- * CBDT, CBIC, MCA and RBI-adjacent press releases, so it's used as the
- * best available official proxy for those categories. If ICAI later
- * publishes a real feed, add its URL to SOURCES below the same way.
+ * ⚠️ WHICH CATEGORIES AUTO-FILL, AND WHICH DO NOT
+ * Only RBI and the Income Tax portal publish usable public feeds. Verified
+ * July 2026 by fetching each one:
+ *   RBI press releases      — RSS 2.0, ~10 items          ✅
+ *   RBI notifications       — RSS 2.0, ~10 items          ✅
+ *   Income Tax e-filing     — RSS 2.0, ~10 items          ✅ (needs scrubbing,
+ *                             see NOISE / GENERIC_TITLES below)
+ *   GST portal (gst.gov.in) — /rss.xml returns 0 items    ❌
+ *   CBIC                    — 404                         ❌
+ *   MCA                     — 403                         ❌
+ *   ICAI                    — 404                         ❌
+ *
+ * So GST, ROC and ICAI have NO official feed and will not fill themselves.
+ * Publish those by hand: add an object to the top of the UPDATES list in
+ * updates.js, or type a row straight into this Sheet — the website reads the
+ * Sheet, so a hand-typed row shows up exactly like a fetched one.
+ *
+ * PIB was removed as a source. Its RSS endpoint ignores the Lang, Mid and
+ * Regid parameters entirely and always returns the same general-interest
+ * Hindi press releases (PM speeches, census, battery research) — nothing
+ * finance-related. An earlier comment here claimed reg=3 was the "Finance
+ * Ministry wing"; that is not true, and the URL that shipped had no Regid at
+ * all. If ICAI or GST ever publish a real feed, add them to SOURCES below.
  *
  * ============================================================================
  * ONE-TIME SETUP (about 10 minutes)
@@ -49,27 +66,51 @@ const SHEET_NAME = "Sheet1"; // change if your tab is named differently
 
 const SOURCES = [
   { url: "https://www.rbi.org.in/pressreleases_rss.xml", category: "FEMA" },
-  { url: "https://www.rbi.org.in/notification_rss.xml", category: "FEMA" },
-  { url: "https://www.pib.gov.in/RssMain.aspx?ModId=6&Mid=0", category: "Accountancy" } // PIB Finance wing
+  // "notifications" is plural. The singular spelling 404s.
+  { url: "https://www.rbi.org.in/notifications_rss.xml", category: "FEMA" },
+  { url: "https://www.incometax.gov.in/iec/foportal/rss.xml", category: "Income Tax" }
 ];
 
+// The Income Tax portal publishes its internal e-campaign SMS and e-mail
+// templates through the same feed as real notices — items titled
+// "e_campaigns_sms-11870" whose body is a mail-merge draft addressed to
+// "Dear BRXXXXXXXK". Those must never reach a client-facing website.
+const NOISE = /^e[-_ ]?campaigns?[-_ ]/i;
+
+// The same feed also carries static form reference pages, whose entire body is
+// the form's own name ("Form 144 User Manual"). They are not updates, and the
+// site already lists forms on its KB-Forms page, so they'd read as filler.
+const REFERENCE_PAGE = /\/newformpage\//i;
+
+// That portal also titles real items with a CMS label ("Notification",
+// "Excel Utility", "ITR 7") instead of a headline. Where the title is this
+// generic, the opening sentence of the body reads far better on the site.
+// The digit in the ITR/Form branches is deliberate: it keeps a real headline
+// like "Formalisation of the MSME sector" from being mistaken for a form number.
+const GENERIC_TITLES = /^(notification|circular|press release|excel utility|news|latest news|itr\s*\d*|form\s*\d[\dA-Za-z/\s-]*)$/i;
+
 // Keyword → category overrides, checked in order, first match wins.
+//
+// These are word-boundary regexes, not substrings. Plain indexOf matching filed
+// "RBI imposes monetary penalty on Satya MicroCapital" under ROC, because "roc"
+// appears inside "MicroCapital". The short keys (roc, mca, tds, gst) are the
+// dangerous ones — they turn up inside ordinary words constantly.
 const KEYWORD_MAP = [
-  ["gst", "GST"],
-  ["goods and services tax", "GST"],
-  ["income tax", "Income Tax"],
-  ["cbdt", "Income Tax"],
-  ["tds", "Income Tax"],
-  ["fema", "FEMA"],
-  ["forex", "FEMA"],
-  ["foreign exchange", "FEMA"],
-  ["companies act", "ROC"],
-  ["mca", "ROC"],
-  ["roc", "ROC"],
-  ["icai", "ICAI"],
-  ["chartered accountant", "ICAI"],
-  ["accounting standard", "Accountancy"],
-  ["auditing standard", "Accountancy"]
+  [/\bgst\b/i, "GST"],
+  [/\bgoods and services tax\b/i, "GST"],
+  [/\bincome tax\b/i, "Income Tax"],
+  [/\bcbdt\b/i, "Income Tax"],
+  [/\btds\b/i, "Income Tax"],
+  [/\bfema\b/i, "FEMA"],
+  [/\bforex\b/i, "FEMA"],
+  [/\bforeign exchange\b/i, "FEMA"],
+  [/\bcompanies act\b/i, "ROC"],
+  [/\bmca\b/i, "ROC"],
+  [/\broc\b/i, "ROC"],
+  [/\bicai\b/i, "ICAI"],
+  [/\bchartered accountant/i, "ICAI"],
+  [/\baccounting standard/i, "Accountancy"],
+  [/\bauditing standard/i, "Accountancy"]
 ];
 
 function runUpdate() {
@@ -91,23 +132,28 @@ function runUpdate() {
       const doc = XmlService.parse(xml);
       const items = doc.getRootElement().getChild("channel").getChildren("item");
       items.slice(0, 10).forEach((item) => {
-        const title = getText(item, "title");
+        const rawTitle = getText(item, "title").trim();
         const link = getText(item, "link");
-        const desc = stripHtml(getText(item, "description")).slice(0, 260);
         const pubDate = getText(item, "pubDate");
-        if (!title || existingLinks.has(link)) return;
+        if (!rawTitle || NOISE.test(rawTitle) || REFERENCE_PAGE.test(link)) return;
+        if (existingLinks.has(link)) return;
+
+        const summary = cleanSummary(rawTitle, getText(item, "description"));
+        const title = GENERIC_TITLES.test(rawTitle)
+          ? firstSentence(summary) || rawTitle
+          : rawTitle;
 
         let category = src.category;
-        const haystack = (title + " " + desc).toLowerCase();
-        for (const [kw, cat] of KEYWORD_MAP) {
-          if (haystack.indexOf(kw) !== -1) { category = cat; break; }
+        const haystack = title + " " + summary;
+        for (const [re, cat] of KEYWORD_MAP) {
+          if (re.test(haystack)) { category = cat; break; }
         }
 
         rows.push([
           formatDate(pubDate),
           category,
           title,
-          desc || title,
+          summary || title,
           link
         ]);
         existingLinks.add(link);
@@ -130,8 +176,38 @@ function getText(item, tag) {
   return el ? el.getText() : "";
 }
 
+/**
+ * <style> and <script> blocks must have their CONTENTS removed, not just their
+ * tags. The Income Tax portal ships a stylesheet inside the description of its
+ * form entries, so tag-only stripping leaks raw CSS onto the page —
+ * "Form 144 User Manual .user-manual-card { display: flex; ... }".
+ */
 function stripHtml(s) {
-  return s.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+  return s
+    .replace(/<(style|script)[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<[^>]*>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * Turns a feed <description> into something a client can actually read.
+ * The Income Tax portal runs on Drupal and prefixes every body with the item's
+ * own title followed by an editorial stamp — "Notification admin Mon,
+ * 07/13/2026 - 14:27" — before the real text begins. Both are stripped.
+ */
+function cleanSummary(title, rawDesc) {
+  let s = stripHtml(rawDesc).replace(/&nbsp;?/gi, " ").replace(/\s+/g, " ").trim();
+  if (title && s.indexOf(title) === 0) s = s.slice(title.length).trim();
+  s = s.replace(/^admin\s+\w{3},\s*[\d/]+\s*-\s*[\d:]+\s*/i, "").trim();
+  return s.slice(0, 260);
+}
+
+/** Opening sentence of a summary, used as a headline when the feed's own title is a CMS label. */
+function firstSentence(s) {
+  if (!s) return "";
+  const m = s.match(/^.{20,140}?[.!?](\s|$)/);
+  return (m ? m[0] : s.slice(0, 120)).trim().replace(/[.\s]+$/, "");
 }
 
 function formatDate(pubDate) {
