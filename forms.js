@@ -10,7 +10,7 @@
 // See the "Google Sheets form backend" section of README.md.
 // ============================================================================
 
-export const SCRIPT_URL = "REPLACE_WITH_YOUR_APPS_SCRIPT_WEB_APP_URL";
+export const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzLEkXmaK8b-TOBMggG_zzoLdy4Wppk7U4wZ4ZXBnWcTt35raviqzDpjAFS0scP2m5MTg/exec";
 
 /**
  * Submits a form to the Apps Script endpoint.
