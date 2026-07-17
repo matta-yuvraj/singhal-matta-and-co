@@ -154,12 +154,41 @@ it there and redeploy (see the warning above).
 ## Knowledge Bank updates
 
 `updates.js` renders the regulatory updates on the Home and Knowledge Bank pages.
+It reads live rows from the Google Sheet named in `SHEET_ID`, refetched on every
+page load and every two hours while a page is left open.
 
-- **Fallback mode (current):** `SHEET_ID` is empty, so the static `UPDATES` list in
-  the file is shown. Publish a one-off update by adding an object to the top of it.
-- **Live mode:** deploy `apps-script/KnowledgeBankFetcher.gs.txt`, paste your Google
-  Sheet ID into `SHEET_ID`, and the pages fetch live rows instead — refreshed on
-  each load and every two hours a page is left open.
+The Sheet is filled by `apps-script/KnowledgeBankFetcher.gs.txt`, which runs on a
+time-driven trigger inside Google (currently every 6 hours) and pulls from RBI,
+the Income Tax portal, and three newspapers. That script is **not** deployed from
+this repo — the copy here is for reference, and the code that actually runs lives
+in the Sheet's own Apps Script project. Editing the file here changes nothing
+until it is pasted in and re-run.
+
+### Publishing an update by hand
+
+Type a row into the Sheet: `Date | Category | Title | Summary | Link`. It displays
+exactly like a fetched one. This is the only route that should be used — **GST, ROC
+and ICAI publish no feed** (0 items, 403 and 404 respectively), so those categories
+never fill themselves.
+
+### Why `UPDATES` is empty
+
+`updates.js` exports an empty `UPDATES` list and returns it on every failure path.
+It previously held hand-written sample entries — "GSTR-3B for June 2026 — file by
+20 July", "DIR-3 KYC for directors — due 30 September" — each linking to gst.gov.in
+or mca.gov.in as though sourced. None of it was real, and because the list is served
+whenever the Sheet fetch fails, a transient network error quietly showed clients
+invented filing deadlines under the firm's name.
+
+An empty section is the correct failure mode. Do not repopulate the list; if the
+empty state needs copy, put it in the page template.
+
+### News and copyright
+
+Sources in the fetcher marked with a `publisher` store the **headline only**,
+credited to the outlet and linked back — what an RSS feed exists for. Their article
+text is never copied. The firm's old Webtel site showed a news feed Webtel licensed;
+those pages are not scraped, and must not be.
 
 ## Layout of the repo
 
