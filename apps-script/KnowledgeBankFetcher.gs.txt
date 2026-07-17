@@ -11,22 +11,32 @@
  *   3. Appends new items (skipping ones already saved) to a Google Sheet.
  * The website reads that Sheet live (published as JSON) — see updates.js.
  *
- * ⚠️ WHICH CATEGORIES AUTO-FILL, AND WHICH DO NOT
- * Only RBI and the Income Tax portal publish usable public feeds. Verified
- * July 2026 by fetching each one:
+ * ⚠️ WHAT EACH SOURCE CAN AND CANNOT GIVE
+ * Every URL below was verified by fetching it (July 2026):
  *   RBI press releases      — RSS 2.0, ~10 items          ✅
  *   RBI notifications       — RSS 2.0, ~10 items          ✅
  *   Income Tax e-filing     — RSS 2.0, ~10 items          ✅ (needs scrubbing,
- *                             see NOISE / GENERIC_TITLES below)
+ *                             see NOISE / REFERENCE_PAGE / GENERIC_TITLES)
+ *   ET Wealth, BusinessLine, Mint — RSS 2.0, 35–60 items  ✅
  *   GST portal (gst.gov.in) — /rss.xml returns 0 items    ❌
  *   CBIC                    — 404                         ❌
  *   MCA                     — 403                         ❌
  *   ICAI                    — 404                         ❌
  *
- * So GST, ROC and ICAI have NO official feed and will not fill themselves.
- * Publish those by hand: add an object to the top of the UPDATES list in
- * updates.js, or type a row straight into this Sheet — the website reads the
- * Sheet, so a hand-typed row shows up exactly like a fetched one.
+ * GST, ROC and ICAI therefore have NO feed and will not fill themselves.
+ * Publish those by hand: type a row straight into this Sheet — the website
+ * reads the Sheet, so a hand-typed row displays exactly like a fetched one.
+ *
+ * COPYRIGHT
+ * News sources are marked with a `publisher` in SOURCES. For those, only the
+ * headline is stored, credited to the outlet, and linked back to its page —
+ * the use an RSS feed exists to serve. Their article text is never copied.
+ * Do not "improve" this by storing their <description>. The regulators carry
+ * no such restriction, so their summaries are reproduced in full.
+ *
+ * The firm's OLD site (a Webtel template) showed a syndicated news feed that
+ * Webtel licensed. That feed was never the firm's to move, and its .aspx pages
+ * are not scraped here. These are the publishers' own feeds instead.
  *
  * PIB was removed as a source. Its RSS endpoint ignores the Lang, Mid and
  * Regid parameters entirely and always returns the same general-interest
@@ -64,11 +74,39 @@
 
 const SHEET_NAME = "Sheet1"; // change if your tab is named differently
 
+// Keeps both the Sheet and the website's fetch small. updates.js pulls the
+// WHOLE sheet on every page load, so an uncapped log of a feed running every
+// two hours forever would eventually make every page slow.
+const MAX_ROWS = 200;
+
+/**
+ * `publisher` set  → a news outlet. Only the HEADLINE and a LINK BACK are
+ *                    stored; the publisher's name goes in the Summary column as
+ *                    attribution. Their article text is their copyright and is
+ *                    deliberately never copied — a headline plus a link to the
+ *                    source is precisely what an RSS feed is published for.
+ * `publisher` unset → an official regulator. Government material, so the item's
+ *                     own summary text is reproduced in full.
+ */
 const SOURCES = [
+  // ---- official regulators ----
   { url: "https://www.rbi.org.in/pressreleases_rss.xml", category: "FEMA" },
   // "notifications" is plural. The singular spelling 404s.
   { url: "https://www.rbi.org.in/notifications_rss.xml", category: "FEMA" },
-  { url: "https://www.incometax.gov.in/iec/foportal/rss.xml", category: "Income Tax" }
+  { url: "https://www.incometax.gov.in/iec/foportal/rss.xml", category: "Income Tax" },
+
+  // ---- news publishers (headline + link only) ----
+  {
+    url: "https://economictimes.indiatimes.com/wealth/rssfeeds/837555174.cms",
+    category: "Income Tax",
+    publisher: "Economic Times"
+  },
+  {
+    url: "https://www.thehindubusinessline.com/money-and-banking/feeder/default.rss",
+    category: "Accountancy",
+    publisher: "The Hindu BusinessLine"
+  },
+  { url: "https://www.livemint.com/rss/economy", category: "Accountancy", publisher: "Mint" }
 ];
 
 // The Income Tax portal publishes its internal e-campaign SMS and e-mail
@@ -98,7 +136,12 @@ const GENERIC_TITLES = /^(notification|circular|press release|excel utility|news
 const KEYWORD_MAP = [
   [/\bgst\b/i, "GST"],
   [/\bgoods and services tax\b/i, "GST"],
-  [/\bincome tax\b/i, "Income Tax"],
+  [/\bgstr[-\s]?\d/i, "GST"],
+  [/\bincome[-\s]tax\b/i, "Income Tax"],
+  [/\bdirect tax\b/i, "Income Tax"],
+  [/\badvance tax\b/i, "Income Tax"],
+  [/\btax (refund|return|audit|regime|slab)/i, "Income Tax"],
+  [/\bitr\b/i, "Income Tax"],
   [/\bcbdt\b/i, "Income Tax"],
   [/\btds\b/i, "Income Tax"],
   [/\bfema\b/i, "FEMA"],
@@ -110,8 +153,18 @@ const KEYWORD_MAP = [
   [/\bicai\b/i, "ICAI"],
   [/\bchartered accountant/i, "ICAI"],
   [/\baccounting standard/i, "Accountancy"],
-  [/\bauditing standard/i, "Accountancy"]
+  [/\bauditing standard/i, "Accountancy"],
+  [/\baudit\b/i, "Accountancy"],
+  // Deliberately last, and deliberately broad. Requiring a specific phrase threw
+  // away real stories ("Is RBI asking people to pay Rs 7,500 in tax…"), while a
+  // bare "tax" still excludes gold rates, tenders and the monsoon.
+  [/\btax\b/i, "Income Tax"]
 ];
+
+// RBI ships its daily market plumbing through the same feed as real regulatory
+// notifications. None of it is advisory-relevant to the firm's clients, and
+// left in it drowns out everything else — it was 20 of 25 rows.
+const ROUTINE = /(auction result|weekly statistical supplement|money market operation|treasury bill|government stock|sale\/purchase|rbi bulletin|underwriting commission)/i;
 
 function runUpdate() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -132,22 +185,35 @@ function runUpdate() {
       const doc = XmlService.parse(xml);
       const items = doc.getRootElement().getChild("channel").getChildren("item");
       items.slice(0, 10).forEach((item) => {
-        const rawTitle = getText(item, "title").trim();
+        const rawTitle = decodeEntities(getText(item, "title")).trim();
         const link = getText(item, "link");
         const pubDate = getText(item, "pubDate");
         if (!rawTitle || NOISE.test(rawTitle) || REFERENCE_PAGE.test(link)) return;
-        if (existingLinks.has(link)) return;
+        if (ROUTINE.test(rawTitle)) return;
+        if (!link || existingLinks.has(link)) return;
 
-        const summary = cleanSummary(rawTitle, getText(item, "description"));
-        const title = GENERIC_TITLES.test(rawTitle)
+        // A news headline is published as-is and credited; only official
+        // material has its body text reproduced. See SOURCES above.
+        const summary = src.publisher
+          ? src.publisher
+          : cleanSummary(rawTitle, getText(item, "description"));
+        const title = !src.publisher && GENERIC_TITLES.test(rawTitle)
           ? firstSentence(summary) || rawTitle
           : rawTitle;
 
         let category = src.category;
+        let matched = false;
         const haystack = title + " " + summary;
         for (const [re, cat] of KEYWORD_MAP) {
-          if (re.test(haystack)) { category = cat; break; }
+          if (re.test(haystack)) { category = cat; matched = true; break; }
         }
+
+        // A news feed carries its outlet's whole section — gold rates, nuclear
+        // tenders, the monsoon. Only items that actually name something the firm
+        // advises on belong in a Knowledge Bank, so unmatched news is dropped.
+        // Regulator items are kept whatever they say: the source itself implies
+        // the category, which is what src.category is for.
+        if (src.publisher && !matched) return;
 
         rows.push([
           formatDate(pubDate),
@@ -169,6 +235,30 @@ function runUpdate() {
     sheet.insertRowsBefore(2, rows.length);
     sheet.getRange(2, 1, rows.length, 5).setValues(rows);
   }
+
+  // Drop the oldest rows past the cap. Row 1 is the header, so data starts at
+  // row 2 and the first row to delete is MAX_ROWS + 2.
+  const dataRows = sheet.getLastRow() - 1;
+  if (dataRows > MAX_ROWS) {
+    sheet.deleteRows(MAX_ROWS + 2, dataRows - MAX_ROWS);
+  }
+}
+
+/**
+ * News feeds routinely double-encode their titles, so XmlService hands back
+ * text still carrying "&#39;" or "&amp;". Left alone, those render literally
+ * on the page.
+ */
+function decodeEntities(s) {
+  return String(s || "")
+    .replace(/&#(\d+);/g, function (_, n) { return String.fromCharCode(Number(n)); })
+    .replace(/&#x([0-9a-f]+);/gi, function (_, n) { return String.fromCharCode(parseInt(n, 16)); })
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&"); // last: otherwise "&amp;#39;" would resolve twice
 }
 
 function getText(item, tag) {
