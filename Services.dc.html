@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html,body{margin:0;padding:0;background:#FFFFFF;color:#46535F;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:#0B1B2E;text-decoration:none}
+    a:hover{color:#A8823F}
+    ::selection{background:#C9A45C;color:#071223}
+    summary::-webkit-details-marker{display:none}
+    @keyframes nextNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+  </style>
+</helmet>
+<div style="font-family:'Archivo',sans-serif" data-screen-label="Services">
+  <dc-import name="Site Header" active="services" style="position:sticky;top:0;z-index:1000" hint-size="100%,130px"></dc-import>
+
+  <!-- PAGE HERO -->
+  <div style="background:#0B1B2E;position:relative;overflow:hidden">
+    <div style="position:absolute;right:-30px;bottom:-70px;font-family:'Playfair Display',serif;font-size:clamp(160px,20vw,260px);font-weight:700;color:rgba(255,255,255,0.035);line-height:1;user-select:none;pointer-events:none">1973</div>
+    <div style="max-width:1240px;margin:0 auto;box-sizing:border-box;padding:clamp(64px,8vw,100px) 5vw;position:relative">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+        <div style="width:44px;height:2px;background:#C9A45C"></div>
+        <div style="font-size:11.5px;letter-spacing:0.28em;text-transform:uppercase;color:#D3B577;font-weight:600">Services</div>
+      </div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(34px,4vw,52px);font-weight:600;color:#FFFFFF;line-height:1.15;margin:0 0 26px;max-width:720px;text-wrap:pretty">Ten practice areas. One standard of care.</h1>
+      <p style="font-size:16.5px;line-height:1.85;color:#AEBBCB;margin:0;max-width:640px">Select a practice area below, or scroll through the full detail of everything we do.</p>
+    </div>
+  </div>
+
+  <!-- OVERVIEW GRID -->
+  <div style="background:#F6F4EF;border-bottom:1px solid #E7E2D8">
+    <div style="max-width:1240px;margin:0 auto;box-sizing:border-box;padding:clamp(56px,6vw,80px) 5vw">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+        <a data-reveal="" href="#audit" style="background:#FFFFFF;border:1px solid #E7E2D8;padding:24px 24px;display:flex;align-items:center;gap:16px;transition:border-color .3s" style-hover="border-color:#C9A45C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg><span style="font-size:14.5px;font-weight:600;color:#0B1B2E">Audit &amp; Assurance</span></a>
+        <a data-reveal="" href="#income-tax" style="background:#FFFFFF;border:1px solid #E7E2D8;padding:24px 24px;display:flex;align-items:center;gap:16px;transition:border-color .3s" style-hover="border-color:#C9A45C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><line x1="19" x2="5" y1="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg><span style="font-size:14.5px;font-weight:600;color:#0B1B2E">Income Tax</span></a>
+        <a data-reveal="" href="#gst" style="background:#FFFFFF;border:1px solid #E7E2D8;padding:24px 24px;display:flex;align-items:center;gap:16px;transition:border-color .3s" style-hover="border-color:#C9A45C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path><path d="M14 8H8"></path><path d="M16 12H8"></path><path d="M13 16H8"></path></svg><span style="font-size:14.5px;font-weight:600;color:#0B1B2E">GST &amp; Indirect Taxes</span></a>
+        <a data-reveal="" href="#corporate-services" style="background:#FFFFFF;border:1px solid #E7E2D8;padding:24px 24px;display:flex;align-items:center;gap:16px;transition:border-color .3s" style-hover="border-color:#C9A45C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"></path><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"></path><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"></path><path d="M10 6h4"></path><path d="M10 10h4"></path><path d="M10 14h4"></path><path d="M10 18h4"></path></svg><span style="font-size:14.5px;font-weight:600;color:#0B1B2E">Corporate Services</span></a>
+        <a data-reveal="" href="#corporate-finance" style="background:#FFFFFF;border:1px solid #E7E2D8;padding:24px 24px;display:flex;align-items:center;gap:16px;transition:border-color .3s" style-hover="border-color:#C9A45C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg><span style="font-size:14.5px;font-weight:600;color:#0B1B2E">Corporate Finance</span></a>
+        <a data-reveal="" href="#non-residents" style="background:#FFFFFF;border:1px solid #E7E2D8;padding:24px 24px;display:flex;align-items:center;gap:16px;transition:border-color .3s" style-hover="border-color:#C9A45C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg><span style="font-size:14.5px;font-weight:600;color:#0B1B2E">Services for Non-Residents</span></a>
+        <a data-reveal="" href="#accounting" style="background:#FFFFFF;border:1px solid #E7E2D8;padding:24px 24px;display:flex;align-items:center;gap:16px;transition:border-color .3s" style-hover="border-color:#C9A45C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M12 7v14"></path><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"></path></svg><span style="font-size:14.5px;font-weight:600;color:#0B1B2E">Accounting Services</span></a>
+        <a data-reveal="" href="#payroll" style="background:#FFFFFF;border:1px solid #E7E2D8;padding:24px 24px;display:flex;align-items:center;gap:16px;transition:border-color .3s" style-hover="border-color:#C9A45C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"></path><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"></path></svg><span style="font-size:14.5px;font-weight:600;color:#0B1B2E">Payroll</span></a>
+        <a data-reveal="" href="#tds" style="background:#FFFFFF;border:1px solid #E7E2D8;padding:24px 24px;display:flex;align-items:center;gap:16px;transition:border-color .3s" style-hover="border-color:#C9A45C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="12" r="10"></circle><path d="m15 9-6 6"></path><path d="M9 9h.01"></path><path d="M15 15h.01"></path></svg><span style="font-size:14.5px;font-weight:600;color:#0B1B2E">TDS</span></a>
+        <a data-reveal="" href="#governance" style="background:#FFFFFF;border:1px solid #E7E2D8;padding:24px 24px;display:flex;align-items:center;gap:16px;transition:border-color .3s" style-hover="border-color:#C9A45C"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"></path><path d="M7 21h10"></path><path d="M12 3v18"></path><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"></path></svg><span style="font-size:14.5px;font-weight:600;color:#0B1B2E">Corporate Governance</span></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- DETAIL SECTIONS -->
+  <div style="background:#FFFFFF">
+    <div style="max-width:1100px;margin:0 auto;box-sizing:border-box;padding:clamp(64px,7vw,96px) 5vw;display:flex;flex-direction:column;gap:18px">
+
+      <details data-reveal="" id="audit" style="border:1px solid #E7E2D8;background:#FFFFFF">
+        <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:24px;padding:30px 36px" style-hover="background:#F6F4EF">
+          <span style="font-family:'Playfair Display',serif;font-size:17px;color:#A8823F;min-width:34px">01</span>
+          <span style="flex:1">
+            <span style="display:block;font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:#0B1B2E">Audit &amp; Assurance</span>
+            <span style="display:block;font-size:14px;color:#8A94A0;margin-top:6px">Statutory, tax, internal, concurrent and bank audits</span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+        </summary>
+        <div style="padding:8px 36px 42px 94px">
+          <p style="font-size:15.5px;line-height:1.8;color:#46535F;margin:0 0 20px">Broadly, our audit work involves:</p>
+          <ul style="margin:0 0 34px;padding-left:20px;font-size:15px;line-height:1.85;color:#46535F;list-style:square;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 44px">
+            <li>In-depth study of existing systems, procedures and controls, with suggestions for improvement</li>
+            <li>Ensuring compliance with policies, procedures and statutes</li>
+            <li>Comprehensive review to ensure accounts comply with GAAP and applicable Accounting Standards / IFRS</li>
+            <li>Verifying genuineness of expenses</li>
+            <li>Reporting operational inefficiencies</li>
+            <li>Detection and prevention of income leakages with corrective measures</li>
+            <li>Certification of books of account against Balance Sheet and P&amp;L</li>
+            <li>Issue of audit reports under various laws</li>
+          </ul>
+          <div style="font-size:11.5px;letter-spacing:0.24em;text-transform:uppercase;color:#A8823F;font-weight:700;margin-bottom:16px;border-top:1px solid #E7E2D8;padding-top:26px">Types of audits conducted</div>
+          <ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.85;color:#46535F;list-style:square;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 44px">
+            <li>Statutory audit of companies</li>
+            <li>Tax audit u/s 44AB of the Income Tax Act, 1961</li>
+            <li>Audits under other IT Act sections</li>
+            <li>Concurrent audits</li>
+            <li>Revenue audits of banks</li>
+            <li>Branch audits of banks</li>
+            <li>Audits of PF trusts, charitable trusts, schools</li>
+            <li>Audits of co-operative societies</li>
+            <li>Information systems audit</li>
+            <li>Internal audits</li>
+          </ul>
+        </div>
+      </details>
+
+      <details data-reveal="" id="income-tax" style="border:1px solid #E7E2D8;background:#FFFFFF">
+        <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:24px;padding:30px 36px" style-hover="background:#F6F4EF">
+          <span style="font-family:'Playfair Display',serif;font-size:17px;color:#A8823F;min-width:34px">02</span>
+          <span style="flex:1">
+            <span style="display:block;font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:#0B1B2E">Income Tax</span>
+            <span style="display:block;font-size:14px;color:#8A94A0;margin-top:6px">Planning, compliance, assessments, appeals and international taxation</span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+        </summary>
+        <div style="padding:8px 36px 42px 94px">
+          <ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.85;color:#46535F;list-style:square;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 44px">
+            <li>Consultancy on intricate income tax matters</li>
+            <li>Effective tax management, structuring and advisory</li>
+            <li>Tax planning for corporates and others</li>
+            <li>Designing / restructuring salary structures to minimise tax burden</li>
+            <li>Obtaining advance tax rulings</li>
+            <li>Obtaining No Objection Certificates from the Income Tax department</li>
+            <li>Obtaining PAN for assessees and employees</li>
+            <li>Advance tax estimation and deposit</li>
+            <li>Assessing deferred tax liability</li>
+            <li>Regular updates on amendments, circulars, notifications and judgments</li>
+            <li>Filing income tax returns for all kinds of assessees</li>
+            <li>Filing returns for employees of corporate clients</li>
+            <li>Liaison with the Income Tax department for rectification, assessment and refunds</li>
+            <li>Expertise in complicated direct tax assessments</li>
+            <li>Filing and pleading appeals under the IT Act</li>
+            <li>Special expertise in search, seizure and prosecution litigation</li>
+            <li>Advice on tax implications of potential acquisitions</li>
+            <li>Opinions on Double Tax Avoidance Agreement issues</li>
+            <li>Settlement of issues raised under FEMA</li>
+          </ul>
+        </div>
+      </details>
+
+      <details data-reveal="" id="gst" style="border:1px solid #E7E2D8;background:#FFFFFF">
+        <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:24px;padding:30px 36px" style-hover="background:#F6F4EF">
+          <span style="font-family:'Playfair Display',serif;font-size:17px;color:#A8823F;min-width:34px">03</span>
+          <span style="flex:1">
+            <span style="display:block;font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:#0B1B2E">GST &amp; Indirect Taxes</span>
+            <span style="display:block;font-size:14px;color:#8A94A0;margin-top:6px">Registration, compliance, returns and departmental representation</span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+        </summary>
+        <div style="padding:8px 36px 42px 94px">
+          <ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.85;color:#46535F;list-style:square;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 44px">
+            <li>GST registration</li>
+            <li>Consultancy on GST compliance and maintenance of proper records</li>
+            <li>Advisory on classification, rates and input tax credit</li>
+            <li>Computation of GST payable</li>
+            <li>Preparation and filing of GST returns</li>
+            <li>Reconciliations (GSTR-2B / books)</li>
+            <li>GST assessments, audits and departmental representation</li>
+          </ul>
+        </div>
+      </details>
+
+      <details data-reveal="" id="corporate-services" style="border:1px solid #E7E2D8;background:#FFFFFF">
+        <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:24px;padding:30px 36px" style-hover="background:#F6F4EF">
+          <span style="font-family:'Playfair Display',serif;font-size:17px;color:#A8823F;min-width:34px">04</span>
+          <span style="flex:1">
+            <span style="display:block;font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:#0B1B2E">Corporate Services</span>
+            <span style="display:block;font-size:14px;color:#8A94A0;margin-top:6px">Incorporation, company law, mergers and secretarial matters</span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+        </summary>
+        <div style="padding:8px 36px 42px 94px">
+          <ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.85;color:#46535F;list-style:square;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 44px">
+            <li>Incorporation of companies</li>
+            <li>Consultancy on company law matters</li>
+            <li>Planning for mergers, acquisitions, de-mergers and corporate reorganisations</li>
+            <li>Filing of annual returns, forms and documents</li>
+            <li>Corporate governance compliance review under SEBI LODR</li>
+            <li>Secretarial matters including share transfers</li>
+            <li>Maintenance of statutory records</li>
+            <li>Consultancy on public / rights / bonus issues of shares</li>
+            <li>Change of name, objects, registered office, etc.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details data-reveal="" id="corporate-finance" style="border:1px solid #E7E2D8;background:#FFFFFF">
+        <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:24px;padding:30px 36px" style-hover="background:#F6F4EF">
+          <span style="font-family:'Playfair Display',serif;font-size:17px;color:#A8823F;min-width:34px">05</span>
+          <span style="flex:1">
+            <span style="display:block;font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:#0B1B2E">Corporate Finance</span>
+            <span style="display:block;font-size:14px;color:#8A94A0;margin-top:6px">Project reports, CMA data, placements and borrowings</span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+        </summary>
+        <div style="padding:8px 36px 42px 94px">
+          <ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.85;color:#46535F;list-style:square;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 44px">
+            <li>Preparation of project reports</li>
+            <li>Preparation of CMA data for bank loans</li>
+            <li>Private placement of shares, inter-corporate deposits, term loans, working capital limits</li>
+            <li>External Commercial Borrowings (ECBs)</li>
+          </ul>
+        </div>
+      </details>
+
+      <details data-reveal="" id="non-residents" style="border:1px solid #E7E2D8;background:#FFFFFF">
+        <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:24px;padding:30px 36px" style-hover="background:#F6F4EF">
+          <span style="font-family:'Playfair Display',serif;font-size:17px;color:#A8823F;min-width:34px">06</span>
+          <span style="flex:1">
+            <span style="display:block;font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:#0B1B2E">Services for Non-Residents</span>
+            <span style="display:block;font-size:14px;color:#8A94A0;margin-top:6px">Tax, FEMA / RBI and repatriation matters for NRIs</span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+        </summary>
+        <div style="padding:8px 36px 42px 94px">
+          <ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.85;color:#46535F;list-style:square;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 44px">
+            <li>Allotment of PAN</li>
+            <li>Tax planning</li>
+            <li>Obtaining advance rulings on debatable issues</li>
+            <li>Consultancy on FEMA / RBI matters</li>
+            <li>Filing income tax returns</li>
+            <li>Advice on making investments</li>
+            <li>Certificates for repatriation of income / assets from India</li>
+            <li>Applications to RBI including sale and purchase of residential and commercial properties</li>
+          </ul>
+        </div>
+      </details>
+
+      <details data-reveal="" id="accounting" style="border:1px solid #E7E2D8;background:#FFFFFF">
+        <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:24px;padding:30px 36px" style-hover="background:#F6F4EF">
+          <span style="font-family:'Playfair Display',serif;font-size:17px;color:#A8823F;min-width:34px">07</span>
+          <span style="flex:1">
+            <span style="display:block;font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:#0B1B2E">Accounting Services</span>
+            <span style="display:block;font-size:14px;color:#8A94A0;margin-top:6px">System design, reporting, budgeting and MIS</span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+        </summary>
+        <div style="padding:8px 36px 42px 94px">
+          <ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.85;color:#46535F;list-style:square;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 44px">
+            <li>Accounting system design and implementation</li>
+            <li>Financial accounting</li>
+            <li>Budgeting</li>
+            <li>Financial reporting</li>
+            <li>MIS reports</li>
+            <li>Financial analysis</li>
+            <li>Asset accounting management</li>
+            <li>Depreciation and amortization schedules</li>
+          </ul>
+        </div>
+      </details>
+
+      <details data-reveal="" id="payroll" style="border:1px solid #E7E2D8;background:#FFFFFF">
+        <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:24px;padding:30px 36px" style-hover="background:#F6F4EF">
+          <span style="font-family:'Playfair Display',serif;font-size:17px;color:#A8823F;min-width:34px">08</span>
+          <span style="flex:1">
+            <span style="display:block;font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:#0B1B2E">Payroll</span>
+            <span style="display:block;font-size:14px;color:#8A94A0;margin-top:6px">End-to-end payroll processing and statutory compliance</span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+        </summary>
+        <div style="padding:8px 36px 42px 94px">
+          <ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.85;color:#46535F;list-style:square;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 44px">
+            <li>Preparation of monthly salary sheets</li>
+            <li>Deductions under applicable laws (Income Tax, PF, Professional Tax)</li>
+            <li>Computation and deposit of TDS, ESI, PF</li>
+            <li>Disbursement / online payment of salary</li>
+            <li>Password-protected e-payslips</li>
+            <li>Reimbursement processing (telephone, medical bills)</li>
+            <li>Issue of Form 16</li>
+            <li>Periodic reconciliation of payments and statutory deductions with books</li>
+            <li>Administration of gratuity, superannuation and pension schemes</li>
+          </ul>
+        </div>
+      </details>
+
+      <details data-reveal="" id="tds" style="border:1px solid #E7E2D8;background:#FFFFFF">
+        <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:24px;padding:30px 36px" style-hover="background:#F6F4EF">
+          <span style="font-family:'Playfair Display',serif;font-size:17px;color:#A8823F;min-width:34px">09</span>
+          <span style="flex:1">
+            <span style="display:block;font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:#0B1B2E">TDS</span>
+            <span style="display:block;font-size:14px;color:#8A94A0;margin-top:6px">Withholding tax compliance, returns and assessments</span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+        </summary>
+        <div style="padding:8px 36px 42px 94px">
+          <ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.85;color:#46535F;list-style:square;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 44px">
+            <li>Advice on all TDS / TCS compliance matters</li>
+            <li>Obtaining TAN</li>
+            <li>Periodic review of TDS / withholding tax compliance</li>
+            <li>Computation of monthly TDS</li>
+            <li>Monthly reconciliation of TDS due vs deposited</li>
+            <li>Monthly electronic deposit of TDS</li>
+            <li>Issue of monthly / annual TDS certificates</li>
+            <li>Filing of quarterly e-TDS returns</li>
+            <li>Filing of correction statements</li>
+            <li>TDS assessments</li>
+          </ul>
+        </div>
+      </details>
+
+      <details data-reveal="" id="governance" style="border:1px solid #E7E2D8;background:#FFFFFF">
+        <summary style="cursor:pointer;list-style:none;display:flex;align-items:center;gap:24px;padding:30px 36px" style-hover="background:#F6F4EF">
+          <span style="font-family:'Playfair Display',serif;font-size:17px;color:#A8823F;min-width:34px">10</span>
+          <span style="flex:1">
+            <span style="display:block;font-family:'Playfair Display',serif;font-size:23px;font-weight:600;color:#0B1B2E">Corporate Governance</span>
+            <span style="display:block;font-size:14px;color:#8A94A0;margin-top:6px">Transparency, disclosure and board-level compliance</span>
+          </span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+        </summary>
+        <div style="padding:8px 36px 42px 94px">
+          <p style="font-size:15.5px;line-height:1.85;color:#46535F;margin:0 0 24px">Corporate governance is the combination of laws, regulations, procedures and voluntary practices that help companies perform efficiently and maximise long-term shareholder value while protecting the interests of other stakeholders — buyers, government and society at large. It is a function of transparency, fairness in operations, and proper disclosure. With the growth of corporates, governance has become critical: SEBI and stock exchange listing requirements mandate compliance.</p>
+          <ul style="margin:0;padding-left:20px;font-size:15px;line-height:1.85;color:#46535F;list-style:square;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 44px">
+            <li>Periodic monitoring through internal audit</li>
+            <li>Independent audit</li>
+            <li>Independent verification</li>
+            <li>Effective supervision</li>
+            <li>Accountability frameworks</li>
+            <li>Adequate independent directors on the board</li>
+            <li>Formation of independent audit committees</li>
+            <li>Adequate disclosure and transparency in reports</li>
+            <li>Participation in board meetings</li>
+          </ul>
+        </div>
+      </details>
+
+    </div>
+  </div>
+
+  <!-- BENEFITS OF OUTSOURCING -->
+  <div style="background:#0B1B2E">
+    <div style="max-width:1240px;margin:0 auto;box-sizing:border-box;padding:clamp(72px,8vw,110px) 5vw">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+        <div style="width:44px;height:2px;background:#C9A45C"></div>
+        <div style="font-size:11.5px;letter-spacing:0.28em;text-transform:uppercase;color:#D3B577;font-weight:600">Why Outsource</div>
+      </div>
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(26px,2.8vw,36px);font-weight:600;color:#FFFFFF;line-height:1.2;margin:0 0 50px;max-width:620px;text-wrap:pretty">Benefits of outsourcing your accounting and compliance</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;background:rgba(201,164,92,0.25);border:1px solid rgba(201,164,92,0.25)">
+        <div data-reveal="" style="background:#0B1B2E;padding:28px 28px;font-size:14.5px;line-height:1.7;color:#C9CFDA">Focus on core business activities</div>
+        <div data-reveal="" style="background:#0B1B2E;padding:28px 28px;font-size:14.5px;line-height:1.7;color:#C9CFDA">Free up manpower for important functions</div>
+        <div data-reveal="" style="background:#0B1B2E;padding:28px 28px;font-size:14.5px;line-height:1.7;color:#C9CFDA">Reduced investment in fixed assets</div>
+        <div data-reveal="" style="background:#0B1B2E;padding:28px 28px;font-size:14.5px;line-height:1.7;color:#C9CFDA">Substantial cost savings</div>
+        <div data-reveal="" style="background:#0B1B2E;padding:28px 28px;font-size:14.5px;line-height:1.7;color:#C9CFDA">Access to experts</div>
+        <div data-reveal="" style="background:#0B1B2E;padding:28px 28px;font-size:14.5px;line-height:1.7;color:#C9CFDA">Improved internal controls</div>
+        <div data-reveal="" style="background:#0B1B2E;padding:28px 28px;font-size:14.5px;line-height:1.7;color:#C9CFDA">Enhanced, timely and accurate financial reporting</div>
+        <div data-reveal="" style="background:#0B1B2E;padding:28px 28px;font-size:14.5px;line-height:1.7;color:#C9CFDA">Off-site data backup</div>
+      </div>
+      <div style="margin-top:50px">
+        <a href="Contact.dc.html#enquire" style="background:#C9A45C;color:#0B1B2E;font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;padding:17px 34px;display:inline-block" style-hover="background:#B8934B;color:#0B1B2E;transform:translateY(-3px);box-shadow:0 14px 28px rgba(11,27,46,0.22)">Discuss your requirement</a>
+      </div>
+    </div>
+  </div>
+
+  <div data-reveal="" style="background:#C9A45C">
+    <a href="Knowledge Bank.dc.html" style="display:flex;max-width:1240px;margin:0 auto;box-sizing:border-box;padding:clamp(48px,6.5vw,84px) 5vw;align-items:center;justify-content:space-between;gap:28px;text-decoration:none;flex-wrap:wrap">
+      <div>
+        <div style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(11,27,46,0.65);font-weight:700;margin-bottom:12px">Up Next</div>
+        <div style="font-family:'Playfair Display',serif;font-size:clamp(30px,4.4vw,50px);font-weight:700;color:#0B1B2E;line-height:1.1">Knowledge Bank</div>
+      </div>
+      <div style="width:64px;height:64px;min-width:64px;border-radius:50%;background:#0B1B2E;display:flex;align-items:center;justify-content:center;animation:nextNudge 2.2s ease-in-out infinite">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </div>
+    </a>
+  </div>
+
+  <dc-import name="Site Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const io = new IntersectionObserver((entries) => {
+      let i = 0;
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          const d = i * 95;
+          el.style.transitionDelay = d + 'ms';
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+          el.style.filter = 'none';
+          setTimeout(() => { el.style.transitionDelay = '0ms'; }, d + 1450);
+          io.unobserve(el);
+          i++;
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nodes = document.querySelectorAll('[data-reveal]');
+    nodes.forEach((el) => {
+      if (reduce) return;
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(46px) scale(0.97)';
+      el.style.filter = 'blur(6px)';
+      el.style.transition = (el.style.transition ? el.style.transition + ', ' : '') + 'opacity 1.2s cubic-bezier(.16,.55,.28,1), transform 1.2s cubic-bezier(.16,.55,.28,1), filter 1.2s cubic-bezier(.16,.55,.28,1)';
+      io.observe(el);
+    });
+    // safety: never leave content hidden if the observer is slow
+    setTimeout(() => nodes.forEach((el) => { el.style.opacity = '1'; el.style.transform = 'none'; el.style.filter = 'none'; }), 2200);
+    this._io = io;
+    const openFromHash = () => {
+      const id = (location.hash || '').replace('#', '');
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (el && el.tagName === 'DETAILS') {
+        el.open = true;
+        const y = el.getBoundingClientRect().top + window.scrollY - 150;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    };
+    setTimeout(openFromHash, 250);
+    this._hh = openFromHash;
+    window.addEventListener('hashchange', this._hh);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('hashchange', this._hh);
+    if (this._io) this._io.disconnect();
+  }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

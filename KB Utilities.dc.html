@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html,body{margin:0;padding:0;background:#FFFFFF;color:#46535F;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:#0B1B2E;text-decoration:none}
+    a:hover{color:#A8823F}
+    ::selection{background:#C9A45C;color:#071223}
+    table.kb{width:100%;border-collapse:collapse;font-size:14px}
+    table.kb th{text-align:left;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#A8823F;font-weight:700;padding:12px 14px;border-bottom:2px solid #C9A45C;background:#FBFAF7}
+    table.kb td{padding:12px 14px;border-bottom:1px solid #F0EBE0;color:#46535F;line-height:1.6}
+    table.kb tr:hover td{background:#FBFAF7}
+  </style>
+</helmet>
+<div style="font-family:'Archivo',sans-serif" data-screen-label="KB Utilities">
+  <dc-import name="Site Header" active="knowledge" style="position:sticky;top:0;z-index:1000" hint-size="100%,130px"></dc-import>
+
+  <div style="background:#0B1B2E;position:relative;overflow:hidden">
+    <div style="position:absolute;right:-30px;bottom:-70px;font-family:'Playfair Display',serif;font-size:clamp(160px,20vw,260px);font-weight:700;color:rgba(255,255,255,0.035);line-height:1;user-select:none;pointer-events:none">1973</div>
+    <div style="max-width:1240px;margin:0 auto;box-sizing:border-box;padding:clamp(56px,7vw,88px) 5vw;position:relative">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+        <div style="width:44px;height:2px;background:#C9A45C"></div>
+        <div style="font-size:11.5px;letter-spacing:0.28em;text-transform:uppercase;color:#D3B577;font-weight:600"><a href="Knowledge Bank.dc.html" style="color:#D3B577">Knowledge Bank</a> · Utilities</div>
+      </div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(32px,3.8vw,48px);font-weight:600;color:#FFFFFF;line-height:1.15;margin:0">Utilities &amp; reference rates</h1>
+    </div>
+  </div>
+
+  <div style="background:#F6F4EF;border-bottom:1px solid #E7E2D8">
+    <div style="max-width:1100px;margin:0 auto;box-sizing:border-box;padding:clamp(48px,5.5vw,72px) 5vw;display:flex;flex-direction:column;gap:24px">
+
+      <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:36px 34px">
+        <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#0B1B2E;margin-bottom:6px">Rates of TDS — common sections (resident payees)</div>
+        <p style="font-size:13px;color:#8A94A0;margin:0 0 22px">FY 2025-26 · verify thresholds on <a href="https://incometaxindia.gov.in" target="_blank" rel="noopener" style="color:#A8823F">incometaxindia.gov.in</a></p>
+        <div style="overflow-x:auto"><table class="kb">
+          <tr><th>Section</th><th>Nature of payment</th><th>Rate</th></tr>
+          <tr><td>192</td><td>Salary</td><td>Slab rates</td></tr>
+          <tr><td>194A</td><td>Interest other than on securities</td><td>10%</td></tr>
+          <tr><td>194C</td><td>Payment to contractors — Individual / HUF</td><td>1%</td></tr>
+          <tr><td>194C</td><td>Payment to contractors — Others</td><td>2%</td></tr>
+          <tr><td>194H</td><td>Commission or brokerage</td><td>2%</td></tr>
+          <tr><td>194-I(a)</td><td>Rent — plant &amp; machinery</td><td>2%</td></tr>
+          <tr><td>194-I(b)</td><td>Rent — land, building, furniture</td><td>10%</td></tr>
+          <tr><td>194J</td><td>Professional fees</td><td>10%</td></tr>
+          <tr><td>194J</td><td>Fees for technical services</td><td>2%</td></tr>
+          <tr><td>194Q</td><td>Purchase of goods (above ₹50 lakh)</td><td>0.1%</td></tr>
+        </table></div>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:36px 34px">
+        <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#0B1B2E;margin-bottom:6px">Rates of Income Tax — individuals below 60</div>
+        <p style="font-size:13px;color:#8A94A0;margin:0 0 22px">FY 2025-26 (AY 2026-27) · plus 4% cess; surcharge as applicable</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px">
+          <div>
+            <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#A8823F;font-weight:700;margin-bottom:12px">New regime</div>
+            <table class="kb">
+              <tr><th>Income slab</th><th>Rate</th></tr>
+              <tr><td>Up to ₹4,00,000</td><td>Nil</td></tr>
+              <tr><td>₹4,00,001 – ₹8,00,000</td><td>5%</td></tr>
+              <tr><td>₹8,00,001 – ₹12,00,000</td><td>10%</td></tr>
+              <tr><td>₹12,00,001 – ₹16,00,000</td><td>15%</td></tr>
+              <tr><td>₹16,00,001 – ₹20,00,000</td><td>20%</td></tr>
+              <tr><td>₹20,00,001 – ₹24,00,000</td><td>25%</td></tr>
+              <tr><td>Above ₹24,00,000</td><td>30%</td></tr>
+            </table>
+            <p style="font-size:12.5px;color:#8A94A0;margin:12px 0 0">Rebate u/s 87A: no tax on total income up to ₹12,00,000.</p>
+          </div>
+          <div>
+            <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#A8823F;font-weight:700;margin-bottom:12px">Old regime</div>
+            <table class="kb">
+              <tr><th>Income slab</th><th>Rate</th></tr>
+              <tr><td>Up to ₹2,50,000</td><td>Nil</td></tr>
+              <tr><td>₹2,50,001 – ₹5,00,000</td><td>5%</td></tr>
+              <tr><td>₹5,00,001 – ₹10,00,000</td><td>20%</td></tr>
+              <tr><td>Above ₹10,00,000</td><td>30%</td></tr>
+            </table>
+            <p style="font-size:12.5px;color:#8A94A0;margin:12px 0 0">Rebate u/s 87A: no tax on total income up to ₹5,00,000.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:36px 34px">
+        <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#0B1B2E;margin-bottom:6px">Cost Inflation Index</div>
+        <p style="font-size:13px;color:#8A94A0;margin:0 0 22px">Base year 2001-02 = 100 · recent years</p>
+        <div style="overflow-x:auto"><table class="kb">
+          <tr><th>Financial year</th><th>CII</th><th>Financial year</th><th>CII</th></tr>
+          <tr><td>2016-17</td><td>264</td><td>2021-22</td><td>317</td></tr>
+          <tr><td>2017-18</td><td>272</td><td>2022-23</td><td>331</td></tr>
+          <tr><td>2018-19</td><td>280</td><td>2023-24</td><td>348</td></tr>
+          <tr><td>2019-20</td><td>289</td><td>2024-25</td><td>363</td></tr>
+          <tr><td>2020-21</td><td>301</td><td>2025-26</td><td>376</td></tr>
+        </table></div>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:36px 34px">
+        <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#0B1B2E;margin-bottom:6px">Depreciation rates — Income Tax Act (WDV)</div>
+        <p style="font-size:13px;color:#8A94A0;margin:0 0 22px">Principal blocks of assets</p>
+        <div style="overflow-x:auto"><table class="kb">
+          <tr><th>Block of assets</th><th>Rate</th></tr>
+          <tr><td>Residential buildings</td><td>5%</td></tr>
+          <tr><td>Other buildings (office, factory)</td><td>10%</td></tr>
+          <tr><td>Furniture and fittings</td><td>10%</td></tr>
+          <tr><td>Plant and machinery (general)</td><td>15%</td></tr>
+          <tr><td>Motor cars (general)</td><td>15%</td></tr>
+          <tr><td>Motor vehicles used in hire business</td><td>30%</td></tr>
+          <tr><td>Computers including software</td><td>40%</td></tr>
+          <tr><td>Intangible assets (patents, know-how, licences)</td><td>25%</td></tr>
+        </table></div>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:36px 34px">
+        <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#0B1B2E;margin-bottom:6px">Useful lives — Companies Act, 2013 (Schedule II)</div>
+        <p style="font-size:13px;color:#8A94A0;margin:0 0 22px">Selected assets</p>
+        <div style="overflow-x:auto"><table class="kb">
+          <tr><th>Asset</th><th>Useful life</th></tr>
+          <tr><td>Buildings (RCC frame)</td><td>60 years</td></tr>
+          <tr><td>Buildings (other than RCC)</td><td>30 years</td></tr>
+          <tr><td>General plant and machinery</td><td>15 years</td></tr>
+          <tr><td>Motor cars (other than hire)</td><td>8 years</td></tr>
+          <tr><td>Furniture and fittings (general)</td><td>10 years</td></tr>
+          <tr><td>Servers and networks</td><td>6 years</td></tr>
+          <tr><td>Desktops, laptops and end-user devices</td><td>3 years</td></tr>
+        </table></div>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:36px 34px">
+        <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#0B1B2E;margin-bottom:6px">ROC filing fees — Companies Act, 2013</div>
+        <p style="font-size:13px;color:#8A94A0;margin:0 0 22px">Normal fee per document, by nominal share capital</p>
+        <div style="overflow-x:auto"><table class="kb">
+          <tr><th>Nominal share capital</th><th>Fee per document</th></tr>
+          <tr><td>Less than ₹1,00,000</td><td>₹200</td></tr>
+          <tr><td>₹1,00,000 – ₹4,99,999</td><td>₹300</td></tr>
+          <tr><td>₹5,00,000 – ₹24,99,999</td><td>₹400</td></tr>
+          <tr><td>₹25,00,000 – ₹99,99,999</td><td>₹500</td></tr>
+          <tr><td>₹1,00,00,000 or more</td><td>₹600</td></tr>
+        </table></div>
+        <p style="font-size:12.5px;color:#8A94A0;margin:12px 0 0">Annual filings (AOC-4, MGT-7) filed late attract an additional fee of ₹100 per day of delay.</p>
+      </div>
+
+      <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:36px 34px">
+        <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;color:#0B1B2E;margin-bottom:6px">Live external references</div>
+        <p style="font-size:13px;color:#8A94A0;margin:0 0 22px">Figures that change frequently — check at source</p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+          <a href="https://ibjarates.com" target="_blank" rel="noopener" style="border:1px solid #E7E2D8;padding:16px 18px;font-size:14px;font-weight:600;color:#0B1B2E;display:block" style-hover="border-color:#C9A45C">Gold &amp; silver rates (IBJA) ↗</a>
+          <a href="https://www.rbi.org.in" target="_blank" rel="noopener" style="border:1px solid #E7E2D8;padding:16px 18px;font-size:14px;font-weight:600;color:#0B1B2E;display:block" style-hover="border-color:#C9A45C">IFSC / MICR codes (RBI) ↗</a>
+          <a href="https://cbic-gst.gov.in" target="_blank" rel="noopener" style="border:1px solid #E7E2D8;padding:16px 18px;font-size:14px;font-weight:600;color:#0B1B2E;display:block" style-hover="border-color:#C9A45C">HSN rate list (CBIC) ↗</a>
+          <a href="https://www.mca.gov.in" target="_blank" rel="noopener" style="border:1px solid #E7E2D8;padding:16px 18px;font-size:14px;font-weight:600;color:#0B1B2E;display:block" style-hover="border-color:#C9A45C">LLP fees &amp; forms (MCA) ↗</a>
+          <a href="https://www.nsiindia.gov.in" target="_blank" rel="noopener" style="border:1px solid #E7E2D8;padding:16px 18px;font-size:14px;font-weight:600;color:#0B1B2E;display:block" style-hover="border-color:#C9A45C">NSC &amp; small savings rates ↗</a>
+          <a href="https://igrs.delhigovt.nic.in" target="_blank" rel="noopener" style="border:1px solid #E7E2D8;padding:16px 18px;font-size:14px;font-weight:600;color:#0B1B2E;display:block" style-hover="border-color:#C9A45C">Stamp duty — Delhi ↗</a>
+        </div>
+      </div>
+
+      <p style="font-size:13px;color:#8A8371;margin:12px 0 0;line-height:1.7">Rates are stated as generally applicable and may change by notification. Always confirm the current rate before acting; contact us for advice on your specific case.</p>
+    </div>
+  </div>
+
+  <dc-import name="Site Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+</body>
+</html>

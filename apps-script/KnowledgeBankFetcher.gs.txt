@@ -1,0 +1,146 @@
+/**
+ * ============================================================================
+ * Singhal Matta & Co. — Knowledge Bank auto-updater (Google Apps Script)
+ * ============================================================================
+ * WHAT THIS DOES
+ * Runs on a timer (every 2–3 hours) entirely inside Google's infrastructure —
+ * no server, no hosting account, nothing to keep running. Each run:
+ *   1. Fetches official RSS feeds (RBI + PIB Finance Ministry wing).
+ *   2. Tags each item into a category (GST / Income Tax / Accountancy /
+ *      FEMA / ROC / ICAI) by keyword matching.
+ *   3. Appends new items (skipping ones already saved) to a Google Sheet.
+ * The website reads that Sheet live (published as JSON) — see updates.js.
+ *
+ * ⚠️ WHY NOT A DIRECT ICAI / GST / INCOME-TAX FEED
+ * The GST portal, Income Tax e-filing site, MCA and ICAI do not publish a
+ * reliable public RSS feed. PIB's Finance Ministry wing (reg=3) carries
+ * CBDT, CBIC, MCA and RBI-adjacent press releases, so it's used as the
+ * best available official proxy for those categories. If ICAI later
+ * publishes a real feed, add its URL to SOURCES below the same way.
+ *
+ * ============================================================================
+ * ONE-TIME SETUP (about 10 minutes)
+ * ============================================================================
+ * 1. Create a new Google Sheet. Name row 1: Date | Category | Title | Summary | Link
+ * 2. In the Sheet, go to Extensions → Apps Script.
+ * 3. Delete any starter code, paste this ENTIRE file in, and Save.
+ * 4. Click the clock icon (Triggers) in the left sidebar → + Add Trigger:
+ *      Function: runUpdate
+ *      Event source: Time-driven
+ *      Type: Hour timer → Every 2 hours (or 3)
+ *    Save. Google will ask you to authorize the script — approve it (it only
+ *    touches this one Sheet and reads public news feeds).
+ * 5. Run runUpdate once manually (▶ button) to populate the sheet immediately.
+ * 6. Publish the sheet so the website can read it:
+ *      File → Share → Publish to web → choose "Entire Document", "CSV" is fine
+ *      to have selected, then Publish. (Doesn't matter which format you leave
+ *      selected — the website uses the sheet's own public JSON endpoint below,
+ *      this step just flips the sheet's visibility to "anyone with the link".)
+ *    Also: Share (top-right) → General access → "Anyone with the link: Viewer".
+ * 7. Copy the Sheet's ID from its URL:
+ *      https://docs.google.com/spreadsheets/d/  <THIS PART>  /edit
+ * 8. Open updates.js in the website project and paste that ID into
+ *    SHEET_ID near the top. Save. Done — the Home page and Knowledge Bank
+ *    page now read live from this Sheet, refreshed every couple of hours.
+ * ============================================================================
+ */
+
+const SHEET_NAME = "Sheet1"; // change if your tab is named differently
+
+const SOURCES = [
+  { url: "https://www.rbi.org.in/pressreleases_rss.xml", category: "FEMA" },
+  { url: "https://www.rbi.org.in/notification_rss.xml", category: "FEMA" },
+  { url: "https://www.pib.gov.in/RssMain.aspx?ModId=6&Mid=0", category: "Accountancy" } // PIB Finance wing
+];
+
+// Keyword → category overrides, checked in order, first match wins.
+const KEYWORD_MAP = [
+  ["gst", "GST"],
+  ["goods and services tax", "GST"],
+  ["income tax", "Income Tax"],
+  ["cbdt", "Income Tax"],
+  ["tds", "Income Tax"],
+  ["fema", "FEMA"],
+  ["forex", "FEMA"],
+  ["foreign exchange", "FEMA"],
+  ["companies act", "ROC"],
+  ["mca", "ROC"],
+  ["roc", "ROC"],
+  ["icai", "ICAI"],
+  ["chartered accountant", "ICAI"],
+  ["accounting standard", "Accountancy"],
+  ["auditing standard", "Accountancy"]
+];
+
+function runUpdate() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = ss.getSheetByName(SHEET_NAME) || ss.getActiveSheet();
+
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(["Date", "Category", "Title", "Summary", "Link"]);
+  }
+
+  const existingLinks = new Set(
+    sheet.getDataRange().getValues().slice(1).map((r) => String(r[4]))
+  );
+
+  const rows = [];
+  SOURCES.forEach((src) => {
+    try {
+      const xml = UrlFetchApp.fetch(src.url, { muteHttpExceptions: true }).getContentText();
+      const doc = XmlService.parse(xml);
+      const items = doc.getRootElement().getChild("channel").getChildren("item");
+      items.slice(0, 10).forEach((item) => {
+        const title = getText(item, "title");
+        const link = getText(item, "link");
+        const desc = stripHtml(getText(item, "description")).slice(0, 260);
+        const pubDate = getText(item, "pubDate");
+        if (!title || existingLinks.has(link)) return;
+
+        let category = src.category;
+        const haystack = (title + " " + desc).toLowerCase();
+        for (const [kw, cat] of KEYWORD_MAP) {
+          if (haystack.indexOf(kw) !== -1) { category = cat; break; }
+        }
+
+        rows.push([
+          formatDate(pubDate),
+          category,
+          title,
+          desc || title,
+          link
+        ]);
+        existingLinks.add(link);
+      });
+    } catch (e) {
+      // one source failing shouldn't stop the others
+      Logger.log("Source failed: " + src.url + " — " + e);
+    }
+  });
+
+  if (rows.length) {
+    // newest first: insert after header
+    sheet.insertRowsBefore(2, rows.length);
+    sheet.getRange(2, 1, rows.length, 5).setValues(rows);
+  }
+}
+
+function getText(item, tag) {
+  const el = item.getChild(tag);
+  return el ? el.getText() : "";
+}
+
+function stripHtml(s) {
+  return s.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+}
+
+function formatDate(pubDate) {
+  try {
+    const d = new Date(pubDate);
+    if (isNaN(d.getTime())) return new Date().toDateString();
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return d.getDate() + " " + months[d.getMonth()] + " " + d.getFullYear();
+  } catch (e) {
+    return new Date().toDateString();
+  }
+}

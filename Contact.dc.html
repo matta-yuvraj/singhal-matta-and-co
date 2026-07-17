@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html,body{margin:0;padding:0;background:#FFFFFF;color:#46535F;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:#0B1B2E;text-decoration:none}
+    a:hover{color:#A8823F}
+    ::selection{background:#C9A45C;color:#071223}
+    @media(max-width:600px){form{grid-template-columns:1fr !important}}
+    @keyframes nextNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+  </style>
+</helmet>
+<div style="font-family:'Archivo',sans-serif" data-screen-label="Contact Us">
+  <dc-import name="Site Header" active="contact" style="position:sticky;top:0;z-index:1000" hint-size="100%,130px"></dc-import>
+
+  <!-- PAGE HERO -->
+  <div style="background:#0B1B2E;position:relative;overflow:hidden">
+    <div style="position:absolute;right:-30px;bottom:-70px;font-family:'Playfair Display',serif;font-size:clamp(160px,20vw,260px);font-weight:700;color:rgba(255,255,255,0.035);line-height:1;user-select:none;pointer-events:none">1973</div>
+    <div style="max-width:1240px;margin:0 auto;box-sizing:border-box;padding:clamp(64px,8vw,100px) 5vw;position:relative">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+        <div style="width:44px;height:2px;background:#C9A45C"></div>
+        <div style="font-size:11.5px;letter-spacing:0.28em;text-transform:uppercase;color:#D3B577;font-weight:600">Contact Us</div>
+      </div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(34px,4vw,52px);font-weight:600;color:#FFFFFF;line-height:1.15;margin:0 0 14px;max-width:720px;text-wrap:pretty">Singhal Matta &amp; Co.</h1>
+      <div style="font-size:13px;letter-spacing:0.28em;text-transform:uppercase;color:#D3B577;font-weight:600">Chartered Accountants</div>
+    </div>
+  </div>
+
+  <!-- CONTACT DETAILS + FORM -->
+  <div id="enquire" style="background:#FFFFFF">
+    <div style="max-width:1240px;margin:0 auto;box-sizing:border-box;padding:clamp(72px,8vw,110px) 5vw;display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:64px">
+      <div data-reveal="">
+        <h2 style="font-family:'Playfair Display',serif;font-size:clamp(26px,2.6vw,34px);font-weight:600;color:#0B1B2E;line-height:1.2;margin:0 0 36px">Head office, New Delhi</h2>
+        <div style="display:flex;flex-direction:column;gap:0;border-top:1px solid #E7E2D8">
+          <div style="display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-bottom:1px solid #E7E2D8">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:3px;flex-shrink:0"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <div>
+              <div style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#8A94A0;font-weight:600;margin-bottom:6px">Address</div>
+              <div style="font-size:15.5px;line-height:1.7;color:#0B1B2E">B-21, Lajpat Nagar-I, New Delhi – 110024</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-bottom:1px solid #E7E2D8">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:3px;flex-shrink:0"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <div>
+              <div style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#8A94A0;font-weight:600;margin-bottom:6px">Phone</div>
+              <div style="font-size:15.5px;line-height:1.7"><a href="tel:+911140502921" style="color:#0B1B2E">+91-11-40502921</a> &nbsp;/&nbsp; <a href="tel:+919811711531" style="color:#0B1B2E">+91-9811711531</a></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:18px;align-items:flex-start;padding:22px 0;border-bottom:1px solid #E7E2D8">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:3px;flex-shrink:0"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+            <div>
+              <div style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#8A94A0;font-weight:600;margin-bottom:6px">Email</div>
+              <div style="font-size:15.5px;line-height:1.7"><a href="mailto:puneet.matta@gmail.com" style="color:#0B1B2E">puneet.matta@gmail.com</a></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div data-reveal="">
+        <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+          <div style="border:1px solid #C9A45C;background:#F6F4EF;padding:48px 40px">
+            <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:600;color:#0B1B2E;margin-bottom:14px">Thank you.</div>
+            <p style="font-size:15.5px;line-height:1.75;color:#46535F;margin:0">Your message has been received. We will get back to you within one working day.</p>
+          </div>
+        </sc-if>
+        <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+          <form onSubmit="{{ submit }}" style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+            <input required name="name" placeholder="Name*" style="grid-column:1/-1;border:1px solid #D8D2C4;background:#FFFFFF;padding:15px 16px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px">
+            <input required type="email" name="email" placeholder="Email*" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:15px 16px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px">
+            <input required type="tel" name="mobile" placeholder="Mobile*" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:15px 16px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px">
+            <input name="city" placeholder="City" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:15px 16px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px">
+            <select name="subject" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:15px 16px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%;cursor:pointer" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px">
+              <option value="">Subject — select one</option>
+              <option value="Income Tax">Income Tax</option>
+              <option value="GST">GST</option>
+              <option value="Audit">Audit</option>
+              <option value="Company Law">Company Law</option>
+              <option value="FEMA">FEMA</option>
+              <option value="Accounting &amp; Payroll">Accounting &amp; Payroll</option>
+              <option value="Others">Others</option>
+            </select>
+            <textarea required name="message" placeholder="Message*" rows="6" style="grid-column:1/-1;border:1px solid #D8D2C4;background:#FFFFFF;padding:15px 16px;font-family:inherit;font-size:14.5px;color:#0B1B2E;resize:vertical;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></textarea>
+            <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+              <div style="grid-column:1/-1;border:1px solid #C0392B;background:#FBEEEC;color:#8E2A1E;padding:14px 16px;font-size:13.5px;line-height:1.6">{{ error }}</div>
+            </sc-if>
+            <button type="submit" disabled="{{ sending }}" style="grid-column:1/-1;justify-self:start;background:#C9A45C;color:#0B1B2E;border:none;cursor:pointer;font-family:inherit;font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;font-weight:700;padding:17px 38px" style-hover="background:#B8934B;transform:translateY(-3px);box-shadow:0 14px 28px rgba(11,27,46,0.22)" style-focus="outline:2px solid #0B1B2E;outline-offset:2px">{{ btnLabel }}</button>
+          </form>
+        </sc-if>
+      </div>
+    </div>
+    <div style="max-width:1240px;margin:0 auto;box-sizing:border-box;padding:0 5vw clamp(80px,9vw,110px)">
+      <div data-reveal="" style="border:1px solid #E7E2D8;height:420px">
+        <iframe title="Map — B-21, Lajpat Nagar-I, New Delhi" src="https://www.google.com/maps?q=Singhal+Matta+%26+Co%2C+B-21+Lajpat+Nagar+I%2C+New+Delhi+110024&output=embed" style="width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.04);display:block" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <div data-reveal="" style="background:#C9A45C">
+    <a href="Home.dc.html" style="display:flex;max-width:1240px;margin:0 auto;box-sizing:border-box;padding:clamp(48px,6.5vw,84px) 5vw;align-items:center;justify-content:space-between;gap:28px;text-decoration:none;flex-wrap:wrap">
+      <div>
+        <div style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(11,27,46,0.65);font-weight:700;margin-bottom:12px">Back to Start</div>
+        <div style="font-family:'Playfair Display',serif;font-size:clamp(30px,4.4vw,50px);font-weight:700;color:#0B1B2E;line-height:1.1">Home</div>
+      </div>
+      <div style="width:64px;height:64px;min-width:64px;border-radius:50%;background:#0B1B2E;display:flex;align-items:center;justify-content:center;animation:nextNudge 2.2s ease-in-out infinite">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </div>
+    </a>
+  </div>
+
+  <dc-import name="Site Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { sent: false, sending: false, error: '' };
+  componentDidMount() {
+    import('./forms.js').then((m) => { this._send = m.sendEnquiry; });
+    const io = new IntersectionObserver((entries) => {
+      let i = 0;
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          const d = i * 110;
+          el.style.transitionDelay = d + 'ms';
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+          el.style.filter = 'none';
+          setTimeout(() => { el.style.transitionDelay = '0ms'; }, d + 1450);
+          io.unobserve(el);
+          i++;
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nodes = document.querySelectorAll('[data-reveal]');
+    nodes.forEach((el) => {
+      if (reduce) return;
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(46px) scale(0.97)';
+      el.style.filter = 'blur(6px)';
+      el.style.transition = (el.style.transition ? el.style.transition + ', ' : '') + 'opacity 1.2s cubic-bezier(.16,.55,.28,1), transform 1.2s cubic-bezier(.16,.55,.28,1), filter 1.2s cubic-bezier(.16,.55,.28,1)';
+      io.observe(el);
+    });
+    // safety: never leave content hidden if the observer is slow
+    setTimeout(() => nodes.forEach((el) => { el.style.opacity = '1'; el.style.transform = 'none'; el.style.filter = 'none'; }), 2200);
+    this._io = io;
+  }
+  componentWillUnmount() { if (this._io) this._io.disconnect(); }
+  renderVals() {
+    return {
+      sent: this.state.sent,
+      notSent: !this.state.sent,
+      sending: this.state.sending,
+      error: this.state.error,
+      hasError: !!this.state.error,
+      btnLabel: this.state.sending ? 'Sending…' : 'Send Message',
+      submit: async (e) => {
+        e.preventDefault();
+        if (this.state.sending) return;
+        const form = e.target;
+        this.setState({ sending: true, error: '' });
+        try {
+          await this._send(form, 'Contact form message');
+          this.setState({ sent: true, sending: false });
+        } catch (err) {
+          this.setState({ sending: false, error: err.message });
+        }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html,body{margin:0;padding:0;background:#FFFFFF;color:#46535F;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:#0B1B2E;text-decoration:none}
+    a:hover{color:#A8823F}
+    ::selection{background:#C9A45C;color:#071223}
+    @keyframes nextNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+  </style>
+</helmet>
+<div style="font-family:'Archivo',sans-serif" data-screen-label="Disclaimer">
+  <dc-import name="Site Header" active="" style="position:sticky;top:0;z-index:1000" hint-size="100%,130px"></dc-import>
+
+  <div style="background:#0B1B2E">
+    <div style="max-width:1240px;margin:0 auto;box-sizing:border-box;padding:clamp(56px,7vw,88px) 5vw">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+        <div style="width:44px;height:2px;background:#C9A45C"></div>
+        <div style="font-size:11.5px;letter-spacing:0.28em;text-transform:uppercase;color:#D3B577;font-weight:600">Legal</div>
+      </div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(32px,3.6vw,46px);font-weight:600;color:#FFFFFF;line-height:1.15;margin:0">Disclaimer</h1>
+    </div>
+  </div>
+
+  <div style="background:#FFFFFF">
+    <div style="max-width:860px;margin:0 auto;box-sizing:border-box;padding:clamp(64px,7vw,96px) 5vw;display:flex;flex-direction:column;gap:34px">
+      <div data-reveal="">
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0B1B2E;margin-bottom:12px">Use of this website</div>
+        <p style="font-size:15.5px;line-height:1.85;color:#46535F;margin:0">The content of this website is provided for general information purposes only and is intended for the personal, non-commercial use of visitors. Nothing on this website constitutes professional advice. Visitors should not act upon any information contained here without seeking appropriate professional counsel on the specific facts and circumstances of their matter.</p>
+      </div>
+      <div data-reveal="">
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0B1B2E;margin-bottom:12px">No warranties</div>
+        <p style="font-size:15.5px;line-height:1.85;color:#46535F;margin:0">This website and its contents are provided on an "as is" basis. While we endeavour to keep the information accurate and up to date, Singhal Matta &amp; Co. makes no representations or warranties of any kind, express or implied, about the completeness, accuracy, reliability or suitability of the information contained on this website for any purpose.</p>
+      </div>
+      <div data-reveal="">
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0B1B2E;margin-bottom:12px">Limitation of liability</div>
+        <p style="font-size:15.5px;line-height:1.85;color:#46535F;margin:0">In no event will Singhal Matta &amp; Co., its partners or employees be liable for any loss or damage — including, without limitation, indirect or consequential loss or damage, or any loss arising from the use of, or reliance on, information contained on this website.</p>
+      </div>
+      <div data-reveal="">
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0B1B2E;margin-bottom:12px">External links</div>
+        <p style="font-size:15.5px;line-height:1.85;color:#46535F;margin:0">This website may contain links to external websites that are not maintained by us. Links are provided for convenience only; we have no control over the nature, content and availability of those sites, and their inclusion does not imply a recommendation or endorsement of the views expressed within them. We accept no liability for the content of externally linked websites.</p>
+      </div>
+      <div data-reveal="">
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0B1B2E;margin-bottom:12px">Intellectual property</div>
+        <p style="font-size:15.5px;line-height:1.85;color:#46535F;margin:0">All material on this website, including text and design, is the property of Singhal Matta &amp; Co. unless otherwise stated. Reproduction of any part of this website for commercial purposes without our prior written consent is prohibited.</p>
+      </div>
+    </div>
+  </div>
+
+  <div data-reveal="" style="background:#C9A45C">
+    <a href="Home.dc.html" style="display:flex;max-width:1240px;margin:0 auto;box-sizing:border-box;padding:clamp(48px,6.5vw,84px) 5vw;align-items:center;justify-content:space-between;gap:28px;text-decoration:none;flex-wrap:wrap">
+      <div>
+        <div style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(11,27,46,0.65);font-weight:700;margin-bottom:12px">Back to Start</div>
+        <div style="font-family:'Playfair Display',serif;font-size:clamp(30px,4.4vw,50px);font-weight:700;color:#0B1B2E;line-height:1.1">Home</div>
+      </div>
+      <div style="width:64px;height:64px;min-width:64px;border-radius:50%;background:#0B1B2E;display:flex;align-items:center;justify-content:center;animation:nextNudge 2.2s ease-in-out infinite">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </div>
+    </a>
+  </div>
+
+  <dc-import name="Site Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const io = new IntersectionObserver((entries) => {
+      let i = 0;
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          const d = i * 110;
+          el.style.transitionDelay = d + 'ms';
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+          el.style.filter = 'none';
+          setTimeout(() => { el.style.transitionDelay = '0ms'; }, d + 1450);
+          io.unobserve(el);
+          i++;
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nodes = document.querySelectorAll('[data-reveal]');
+    nodes.forEach((el) => {
+      if (reduce) return;
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(46px) scale(0.97)';
+      el.style.filter = 'blur(6px)';
+      el.style.transition = (el.style.transition ? el.style.transition + ', ' : '') + 'opacity 1.2s cubic-bezier(.16,.55,.28,1), transform 1.2s cubic-bezier(.16,.55,.28,1), filter 1.2s cubic-bezier(.16,.55,.28,1)';
+      io.observe(el);
+    });
+    // safety: never leave content hidden if the observer is slow
+    setTimeout(() => nodes.forEach((el) => { el.style.opacity = '1'; el.style.transform = 'none'; el.style.filter = 'none'; }), 2200);
+    this._io = io;
+  }
+  componentWillUnmount() { if (this._io) this._io.disconnect(); }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

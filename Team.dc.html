@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html,body{margin:0;padding:0;background:#FFFFFF;color:#46535F;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:#0B1B2E;text-decoration:none}
+    a:hover{color:#A8823F}
+    ::selection{background:#C9A45C;color:#071223}
+    @keyframes nextNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(7px)}}
+  </style>
+</helmet>
+<div style="font-family:'Archivo',sans-serif" data-screen-label="Our Team">
+  <dc-import name="Site Header" active="team" style="position:sticky;top:0;z-index:1000" hint-size="100%,130px"></dc-import>
+
+  <!-- PAGE HERO -->
+  <div style="background:#0B1B2E;position:relative;overflow:hidden">
+    <div style="position:absolute;right:-30px;bottom:-70px;font-family:'Playfair Display',serif;font-size:clamp(160px,20vw,260px);font-weight:700;color:rgba(255,255,255,0.035);line-height:1;user-select:none;pointer-events:none">1973</div>
+    <div style="max-width:1240px;margin:0 auto;box-sizing:border-box;padding:clamp(64px,8vw,100px) 5vw;position:relative">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+        <div style="width:44px;height:2px;background:#C9A45C"></div>
+        <div style="font-size:11.5px;letter-spacing:0.28em;text-transform:uppercase;color:#D3B577;font-weight:600">Our Team</div>
+      </div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(34px,4vw,52px);font-weight:600;color:#FFFFFF;line-height:1.15;margin:0 0 26px;max-width:720px;text-wrap:pretty">The collective experience of the entire firm, on your issues</h1>
+      <p style="font-size:16.5px;line-height:1.85;color:#AEBBCB;margin:0;max-width:680px">We have an experienced team of partners, each with an individual area of specialisation. We work effectively as a team, so regardless of the partner you deal with, you get the collective experience and learning of the entire organisation working on your issues.</p>
+    </div>
+  </div>
+
+  <!-- PROFILES -->
+  <div style="background:#F6F4EF;border-bottom:1px solid #E7E2D8">
+    <div style="max-width:1240px;margin:0 auto;box-sizing:border-box;padding:clamp(72px,8vw,110px) 5vw">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px">
+
+        <div data-reveal="" style="background:#FFFFFF;border:1px solid #E7E2D8;padding:44px 38px">
+          <div style="display:flex;align-items:center;gap:22px;margin-bottom:26px">
+            <div style="width:72px;height:72px;border:1px solid #C9A45C;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#0B1B2E"><span style="font-family:'Playfair Display',serif;font-size:26px;color:#D3B577">SM</span></div>
+            <div>
+              <div style="font-family:'Playfair Display',serif;font-size:21px;font-weight:600;color:#0B1B2E">Mr. Shri Chand Matta</div>
+              <div style="font-size:11.5px;letter-spacing:0.2em;text-transform:uppercase;color:#A8823F;font-weight:700;margin-top:6px">Founder Partner</div>
+            </div>
+          </div>
+          <p style="font-size:14.5px;line-height:1.85;color:#46535F;margin:0">A fellow member of the Institute of Chartered Accountants of India and an ex-banker, Mr. Shri Chand Matta founded the firm in 1973. He passed the Chartered Accountancy examinations with merit in both Intermediate and Final. He is the founder partner and mentor of the firm, with vast experience in management consultancy, banking, auditing, accountancy and direct taxes. He has been closely associated with numerous companies at the project and capitalisation stage, and advises several Indian and multinational companies operating in India.</p>
+        </div>
+
+        <div data-reveal="" style="background:#FFFFFF;border:1px solid #E7E2D8;padding:44px 38px">
+          <div style="display:flex;align-items:center;gap:22px;margin-bottom:26px">
+            <div style="width:72px;height:72px;border:1px solid #C9A45C;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#0B1B2E"><span style="font-family:'Playfair Display',serif;font-size:26px;color:#D3B577">PM</span></div>
+            <div>
+              <div style="font-family:'Playfair Display',serif;font-size:21px;font-weight:600;color:#0B1B2E">Mr. Puneet Matta</div>
+              <div style="font-size:11.5px;letter-spacing:0.2em;text-transform:uppercase;color:#A8823F;font-weight:700;margin-top:6px">Partner</div>
+            </div>
+          </div>
+          <p style="font-size:14.5px;line-height:1.85;color:#46535F;margin:0">A fellow member of the Institute of Chartered Accountants of India, qualified in 1999, Mr. Puneet Matta joined the firm after completing his article training here. A qualified DISA, he has been a special invitee to the Professional Development Committee of ICAI. His areas of specialisation include direct and indirect taxes, statutory and internal audits, management consultancy, and ERP implementation.</p>
+        </div>
+
+        <div data-reveal="" style="background:#FFFFFF;border:1px solid #E7E2D8;padding:44px 38px">
+          <div style="display:flex;align-items:center;gap:22px;margin-bottom:26px">
+            <div style="width:72px;height:72px;border:1px solid #C9A45C;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#0B1B2E"><span style="font-family:'Playfair Display',serif;font-size:26px;color:#D3B577">RM</span></div>
+            <div>
+              <div style="font-family:'Playfair Display',serif;font-size:21px;font-weight:600;color:#0B1B2E">Mrs. Radhika Matta</div>
+              <div style="font-size:11.5px;letter-spacing:0.2em;text-transform:uppercase;color:#A8823F;font-weight:700;margin-top:6px">Partner</div>
+            </div>
+          </div>
+          <p style="font-size:14.5px;line-height:1.85;color:#46535F;margin:0">A fellow member of the Institute of Chartered Accountants of India qualified in 1998. Before joining the firm, she worked with leading sports manufacturing companies in Jalandhar, Punjab. She has extensive experience in internal, management and cost audits, due diligence, project consultancy, project financing, company law matters, and bank audits.</p>
+        </div>
+
+        <div data-reveal="" style="background:#FFFFFF;border:1px solid #E7E2D8;padding:44px 38px">
+          <div style="display:flex;align-items:center;gap:22px;margin-bottom:26px">
+            <div style="width:72px;height:72px;border:1px solid #C9A45C;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#0B1B2E"><span style="font-family:'Playfair Display',serif;font-size:26px;color:#D3B577">AG</span></div>
+            <div>
+              <div style="font-family:'Playfair Display',serif;font-size:21px;font-weight:600;color:#0B1B2E">Mr. Atul Kumar Gupta</div>
+              <div style="font-size:11.5px;letter-spacing:0.2em;text-transform:uppercase;color:#A8823F;font-weight:700;margin-top:6px">Partner</div>
+            </div>
+          </div>
+          <p style="font-size:14.5px;line-height:1.85;color:#46535F;margin:0">A fellow member of the Institute of Chartered Accountants of India, with vast experience in statutory and internal audits of large clients. His other specialisations include MIS reporting — monthly financial statements, inventory accounting, and planning for clients.</p>
+        </div>
+
+        <div data-reveal="" style="background:#FFFFFF;border:1px solid #E7E2D8;padding:44px 38px">
+          <div style="display:flex;align-items:center;gap:22px;margin-bottom:26px">
+            <div style="width:72px;height:72px;border:1px solid #C9A45C;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:#0B1B2E"><span style="font-family:'Playfair Display',serif;font-size:26px;color:#D3B577">SG</span></div>
+            <div>
+              <div style="font-family:'Playfair Display',serif;font-size:21px;font-weight:600;color:#0B1B2E">Mr. Sumit Gupta</div>
+              <div style="font-size:11.5px;letter-spacing:0.2em;text-transform:uppercase;color:#A8823F;font-weight:700;margin-top:6px">Associate</div>
+            </div>
+          </div>
+          <p style="font-size:14.5px;line-height:1.85;color:#46535F;margin:0">An Associate Member of the Institute, qualified in 2009, with a B.Com from Delhi University. His focus is statutory and internal audits, with specialisation in audits of the FMCG and hospitality sectors.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div data-reveal="" style="background:#C9A45C">
+    <a href="Services.dc.html" style="display:flex;max-width:1240px;margin:0 auto;box-sizing:border-box;padding:clamp(48px,6.5vw,84px) 5vw;align-items:center;justify-content:space-between;gap:28px;text-decoration:none;flex-wrap:wrap">
+      <div>
+        <div style="font-size:12px;letter-spacing:0.3em;text-transform:uppercase;color:rgba(11,27,46,0.65);font-weight:700;margin-bottom:12px">Up Next</div>
+        <div style="font-family:'Playfair Display',serif;font-size:clamp(30px,4.4vw,50px);font-weight:700;color:#0B1B2E;line-height:1.1">Services</div>
+      </div>
+      <div style="width:64px;height:64px;min-width:64px;border-radius:50%;background:#0B1B2E;display:flex;align-items:center;justify-content:center;animation:nextNudge 2.2s ease-in-out infinite">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A45C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </div>
+    </a>
+  </div>
+
+  <dc-import name="Site Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  componentDidMount() {
+    const io = new IntersectionObserver((entries) => {
+      let i = 0;
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          const el = e.target;
+          const d = i * 110;
+          el.style.transitionDelay = d + 'ms';
+          el.style.opacity = '1';
+          el.style.transform = 'none';
+          el.style.filter = 'none';
+          setTimeout(() => { el.style.transitionDelay = '0ms'; }, d + 1450);
+          io.unobserve(el);
+          i++;
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nodes = document.querySelectorAll('[data-reveal]');
+    nodes.forEach((el) => {
+      if (reduce) return;
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(46px) scale(0.97)';
+      el.style.filter = 'blur(6px)';
+      el.style.transition = (el.style.transition ? el.style.transition + ', ' : '') + 'opacity 1.2s cubic-bezier(.16,.55,.28,1), transform 1.2s cubic-bezier(.16,.55,.28,1), filter 1.2s cubic-bezier(.16,.55,.28,1)';
+      io.observe(el);
+    });
+    // safety: never leave content hidden if the observer is slow
+    setTimeout(() => nodes.forEach((el) => { el.style.opacity = '1'; el.style.transform = 'none'; el.style.filter = 'none'; }), 2200);
+    this._io = io;
+  }
+  componentWillUnmount() { if (this._io) this._io.disconnect(); }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

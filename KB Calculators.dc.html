@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html,body{margin:0;padding:0;background:#FFFFFF;color:#46535F;font-family:'Archivo',sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:#0B1B2E;text-decoration:none}
+    a:hover{color:#A8823F}
+    ::selection{background:#C9A45C;color:#071223}
+  </style>
+</helmet>
+<div style="font-family:'Archivo',sans-serif" data-screen-label="KB Calculators">
+  <dc-import name="Site Header" active="knowledge" style="position:sticky;top:0;z-index:1000" hint-size="100%,130px"></dc-import>
+
+  <div style="background:#0B1B2E;position:relative;overflow:hidden">
+    <div style="position:absolute;right:-30px;bottom:-70px;font-family:'Playfair Display',serif;font-size:clamp(160px,20vw,260px);font-weight:700;color:rgba(255,255,255,0.035);line-height:1;user-select:none;pointer-events:none">1973</div>
+    <div style="max-width:1240px;margin:0 auto;box-sizing:border-box;padding:clamp(56px,7vw,88px) 5vw;position:relative">
+      <div style="display:flex;align-items:center;gap:14px;margin-bottom:24px">
+        <div style="width:44px;height:2px;background:#C9A45C"></div>
+        <div style="font-size:11.5px;letter-spacing:0.28em;text-transform:uppercase;color:#D3B577;font-weight:600"><a href="Knowledge Bank.dc.html" style="color:#D3B577">Knowledge Bank</a> · Calculators</div>
+      </div>
+      <h1 style="font-family:'Playfair Display',serif;font-size:clamp(32px,3.8vw,48px);font-weight:600;color:#FFFFFF;line-height:1.15;margin:0;max-width:760px;text-wrap:pretty">Calculators</h1>
+    </div>
+  </div>
+
+  <div style="background:#F6F4EF;border-bottom:1px solid #E7E2D8">
+    <div style="max-width:1240px;margin:0 auto;box-sizing:border-box;padding:clamp(48px,5.5vw,72px) 5vw">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px">
+
+        <!-- GST -->
+        <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:32px 30px">
+          <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0B1B2E;margin-bottom:4px">GST Calculator</div>
+          <p style="font-size:13px;color:#8A94A0;margin:0 0 20px">CGST / SGST split on any amount</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:18px">
+            <div style="grid-column:1/-1"><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Amount (₹)</label><input type="number" min="0" value="{{ gstAmt }}" onInput="{{ setGstAmt }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+            <div style="grid-column:span 2"><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">GST rate</label><select value="{{ gstRate }}" onChange="{{ setGstRate }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%;cursor:pointer"><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option></select></div>
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Amount is</label><select value="{{ gstMode }}" onChange="{{ setGstMode }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%;cursor:pointer"><option value="excl">Excl. GST</option><option value="incl">Incl. GST</option></select></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #F0EBE0"><span>Base value</span><span style="font-weight:700;color:#0B1B2E">{{ gstBase }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #F0EBE0"><span>CGST + SGST</span><span style="font-weight:700;color:#0B1B2E">{{ gstHalf }} + {{ gstHalf }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0"><span>Invoice total</span><span style="font-weight:700;color:#A8823F">{{ gstTotal }}</span></div>
+        </div>
+
+        <!-- GST MRP -->
+        <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:32px 30px">
+          <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0B1B2E;margin-bottom:4px">GST MRP Calculator</div>
+          <p style="font-size:13px;color:#8A94A0;margin:0 0 20px">Back out GST from an MRP</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px">
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">MRP (₹, incl. GST)</label><input type="number" min="0" value="{{ mrp }}" onInput="{{ setMrp }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">GST rate</label><select value="{{ mrpRate }}" onChange="{{ setMrpRate }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%;cursor:pointer"><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option></select></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #F0EBE0"><span>Base price (ex-GST)</span><span style="font-weight:700;color:#0B1B2E">{{ mrpBase }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0"><span>GST included in MRP</span><span style="font-weight:700;color:#A8823F">{{ mrpGst }}</span></div>
+        </div>
+
+        <!-- INCOME TAX -->
+        <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:32px 30px">
+          <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0B1B2E;margin-bottom:4px">Income Tax Calculator</div>
+          <p style="font-size:13px;color:#8A94A0;margin:0 0 20px">Individual below 60 · FY 2025-26 · on taxable income</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px">
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Taxable income (₹)</label><input type="number" min="0" value="{{ itIncome }}" onInput="{{ setItIncome }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Regime</label><select value="{{ itRegime }}" onChange="{{ setItRegime }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%;cursor:pointer"><option value="new">New regime</option><option value="old">Old regime</option></select></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #F0EBE0"><span>Tax (after rebate u/s 87A)</span><span style="font-weight:700;color:#0B1B2E">{{ itTax }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #F0EBE0"><span>Health &amp; education cess 4%</span><span style="font-weight:700;color:#0B1B2E">{{ itCess }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0"><span>Total liability</span><span style="font-weight:700;color:#A8823F">{{ itTotal }}</span></div>
+        </div>
+
+        <!-- TDS -->
+        <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:32px 30px">
+          <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0B1B2E;margin-bottom:4px">TDS Calculator</div>
+          <p style="font-size:13px;color:#8A94A0;margin:0 0 20px">Common sections, resident payees</p>
+          <div style="display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:18px">
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Nature of payment</label><select value="{{ tdsRate }}" onChange="{{ setTdsRate }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%;cursor:pointer">
+              <option value="1">194C — Contractor (Individual / HUF) — 1%</option>
+              <option value="2">194C — Contractor (Others) — 2%</option>
+              <option value="10">194A — Interest (other than securities) — 10%</option>
+              <option value="2.0">194H — Commission / Brokerage — 2%</option>
+              <option value="2.00">194-I(a) — Rent, plant &amp; machinery — 2%</option>
+              <option value="10.0">194-I(b) — Rent, land / building — 10%</option>
+              <option value="10.00">194J — Professional fees — 10%</option>
+              <option value="2.000">194J — Technical services — 2%</option>
+            </select></div>
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Payment amount (₹)</label><input type="number" min="0" value="{{ tdsAmt }}" onInput="{{ setTdsAmt }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #F0EBE0"><span>TDS to deduct</span><span style="font-weight:700;color:#A8823F">{{ tdsOut }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0"><span>Net payable to payee</span><span style="font-weight:700;color:#0B1B2E">{{ tdsNet }}</span></div>
+        </div>
+
+        <!-- HRA -->
+        <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:32px 30px">
+          <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0B1B2E;margin-bottom:4px">HRA Exemption</div>
+          <p style="font-size:13px;color:#8A94A0;margin:0 0 20px">Annual figures · salary = basic + DA</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px">
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Salary (₹)</label><input type="number" min="0" value="{{ hraSalary }}" onInput="{{ setHraSalary }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">HRA received (₹)</label><input type="number" min="0" value="{{ hraRecv }}" onInput="{{ setHraRecv }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Rent paid (₹)</label><input type="number" min="0" value="{{ hraRent }}" onInput="{{ setHraRent }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">City</label><select value="{{ hraMetro }}" onChange="{{ setHraMetro }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%;cursor:pointer"><option value="yes">Metro (50%)</option><option value="no">Non-metro (40%)</option></select></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #F0EBE0"><span>Exempt HRA</span><span style="font-weight:700;color:#A8823F">{{ hraExempt }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0"><span>Taxable HRA</span><span style="font-weight:700;color:#0B1B2E">{{ hraTaxable }}</span></div>
+        </div>
+
+        <!-- EMI -->
+        <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:32px 30px">
+          <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0B1B2E;margin-bottom:4px">Loan EMI Calculator</div>
+          <p style="font-size:13px;color:#8A94A0;margin:0 0 20px">Home, auto or personal loans</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:18px">
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Loan (₹)</label><input type="number" min="0" value="{{ emiP }}" onInput="{{ setEmiP }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Rate % p.a.</label><input type="number" min="0" step="0.1" value="{{ emiR }}" onInput="{{ setEmiR }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Months</label><input type="number" min="1" value="{{ emiN }}" onInput="{{ setEmiN }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #F0EBE0"><span>Monthly EMI</span><span style="font-weight:700;color:#A8823F">{{ emiOut }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #F0EBE0"><span>Total interest</span><span style="font-weight:700;color:#0B1B2E">{{ emiInt }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0"><span>Total payment</span><span style="font-weight:700;color:#0B1B2E">{{ emiTot }}</span></div>
+        </div>
+
+        <!-- INSTALLMENTS -->
+        <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:32px 30px">
+          <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0B1B2E;margin-bottom:4px">Number of Installments</div>
+          <p style="font-size:13px;color:#8A94A0;margin:0 0 20px">How long a loan takes at a given EMI</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:18px">
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Loan (₹)</label><input type="number" min="0" value="{{ instP }}" onInput="{{ setInstP }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Rate % p.a.</label><input type="number" min="0" step="0.1" value="{{ instR }}" onInput="{{ setInstR }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">EMI (₹/mo)</label><input type="number" min="0" value="{{ instE }}" onInput="{{ setInstE }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0"><span>Installments needed</span><span style="font-weight:700;color:#A8823F">{{ instOut }}</span></div>
+        </div>
+
+        <!-- NSC -->
+        <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:32px 30px">
+          <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0B1B2E;margin-bottom:4px">NSC Maturity</div>
+          <p style="font-size:13px;color:#8A94A0;margin:0 0 20px">5-year NSC at 7.7% compounded annually</p>
+          <div style="margin-bottom:18px">
+            <label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Investment (₹)</label><input type="number" min="0" value="{{ nscAmt }}" onInput="{{ setNscAmt }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px">
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #F0EBE0"><span>Maturity value (5 yrs)</span><span style="font-weight:700;color:#A8823F">{{ nscOut }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0"><span>Interest earned</span><span style="font-weight:700;color:#0B1B2E">{{ nscInt }}</span></div>
+        </div>
+
+        <!-- NET PROFIT -->
+        <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:32px 30px">
+          <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0B1B2E;margin-bottom:4px">Net Profit</div>
+          <p style="font-size:13px;color:#8A94A0;margin:0 0 20px">Profit and margin from revenue and costs</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px">
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Total revenue (₹)</label><input type="number" min="0" value="{{ npRev }}" onInput="{{ setNpRev }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Total expenses (₹)</label><input type="number" min="0" value="{{ npExp }}" onInput="{{ setNpExp }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0;border-bottom:1px solid #F0EBE0"><span>Net profit</span><span style="font-weight:700;color:#A8823F">{{ npOut }}</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0"><span>Net margin</span><span style="font-weight:700;color:#0B1B2E">{{ npMargin }}</span></div>
+        </div>
+
+        <!-- NET WORTH -->
+        <div style="background:#FFFFFF;border:1px solid #E7E2D8;border-top:2px solid #C9A45C;padding:32px 30px">
+          <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:#0B1B2E;margin-bottom:4px">Net Worth</div>
+          <p style="font-size:13px;color:#8A94A0;margin:0 0 20px">Assets less liabilities</p>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px">
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Total assets (₹)</label><input type="number" min="0" value="{{ nwAssets }}" onInput="{{ setNwAssets }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+            <div><label style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;font-weight:600;color:#33404E;margin-bottom:6px;display:block">Total liabilities (₹)</label><input type="number" min="0" value="{{ nwLiab }}" onInput="{{ setNwLiab }}" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:12px 14px;font-family:inherit;font-size:14.5px;color:#0B1B2E;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:14px;padding:8px 0"><span>Net worth</span><span style="font-weight:700;color:#A8823F">{{ nwOut }}</span></div>
+        </div>
+
+      </div>
+      <p style="font-size:13px;color:#8A8371;margin:36px 0 0;line-height:1.7">Calculators are for quick estimation only and ignore surcharge, marginal relief, thresholds and special cases. Please contact us for a precise computation on your facts.</p>
+    </div>
+  </div>
+
+  <dc-import name="Site Footer" hint-size="100%,480px"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    gstAmt: '10000', gstRate: '18', gstMode: 'excl',
+    mrp: '1180', mrpRate: '18',
+    itIncome: '1500000', itRegime: 'new',
+    tdsAmt: '100000', tdsRate: '1',
+    hraSalary: '600000', hraRecv: '240000', hraRent: '300000', hraMetro: 'yes',
+    emiP: '2500000', emiR: '9', emiN: '240',
+    instP: '1000000', instR: '10', instE: '15000',
+    nscAmt: '100000',
+    npRev: '5000000', npExp: '4200000',
+    nwAssets: '10000000', nwLiab: '3500000'
+  };
+  h(k) { return (e) => this.setState({ [k]: e.target.value }); }
+  renderVals() {
+    const s = this.state;
+    const num = (v) => { const n = parseFloat(v); return isFinite(n) ? n : 0; };
+    const fmt = (n, d) => isFinite(n) ? '₹ ' + n.toLocaleString('en-IN', { maximumFractionDigits: d == null ? 0 : d }) : '—';
+
+    // GST
+    const rate = num(s.gstRate) / 100;
+    const amt = num(s.gstAmt);
+    const base = s.gstMode === 'incl' ? amt / (1 + rate) : amt;
+    const gst = base * rate;
+
+    // MRP
+    const mrpBase = num(s.mrp) / (1 + num(s.mrpRate) / 100);
+
+    // Income tax
+    const slabTax = (inc, slabs) => {
+      let t = 0, prev = 0;
+      for (const [cap, r] of slabs) {
+        const chunk = Math.min(inc, cap) - prev;
+        if (chunk > 0) t += chunk * r;
+        prev = cap;
+        if (inc <= cap) break;
+      }
+      return t;
+    };
+    const inc = num(s.itIncome);
+    const NEW = [[400000,0],[800000,.05],[1200000,.10],[1600000,.15],[2000000,.20],[2400000,.25],[Infinity,.30]];
+    const OLD = [[250000,0],[500000,.05],[1000000,.20],[Infinity,.30]];
+    let tax = s.itRegime === 'new' ? slabTax(inc, NEW) : slabTax(inc, OLD);
+    if ((s.itRegime === 'new' && inc <= 1200000) || (s.itRegime === 'old' && inc <= 500000)) tax = 0;
+    const cess = tax * 0.04;
+
+    // TDS
+    const tdsPct = parseFloat(s.tdsRate);
+    const tds = num(s.tdsAmt) * tdsPct / 100;
+
+    // HRA
+    const sal = num(s.hraSalary);
+    const exempt = Math.max(0, Math.min(num(s.hraRecv), num(s.hraRent) - 0.10 * sal, (s.hraMetro === 'yes' ? 0.5 : 0.4) * sal));
+
+    // EMI
+    const P = num(s.emiP), r = num(s.emiR) / 1200, n = num(s.emiN);
+    const emi = P > 0 && r > 0 && n > 0 ? P * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : (n > 0 ? P / n : 0);
+
+    // Installments
+    const iP = num(s.instP), iR = num(s.instR) / 1200, iE = num(s.instE);
+    let instOut = '—';
+    if (iP > 0 && iE > 0) {
+      if (iR === 0) instOut = Math.ceil(iP / iE) + ' months';
+      else if (iE > iP * iR) {
+        const m = Math.ceil(-Math.log(1 - iP * iR / iE) / Math.log(1 + iR));
+        instOut = m + ' months (' + (m / 12).toFixed(1) + ' yrs)';
+      } else instOut = 'EMI too low to repay';
+    }
+
+    // NSC
+    const nsc = num(s.nscAmt) * Math.pow(1.077, 5);
+
+    // Net profit / worth
+    const np = num(s.npRev) - num(s.npExp);
+    const nw = num(s.nwAssets) - num(s.nwLiab);
+
+    return {
+      gstAmt: s.gstAmt, gstRate: s.gstRate, gstMode: s.gstMode,
+      setGstAmt: this.h('gstAmt'), setGstRate: this.h('gstRate'), setGstMode: this.h('gstMode'),
+      gstBase: fmt(base), gstHalf: fmt(gst / 2), gstTotal: fmt(base + gst),
+      mrp: s.mrp, mrpRate: s.mrpRate, setMrp: this.h('mrp'), setMrpRate: this.h('mrpRate'),
+      mrpBase: fmt(mrpBase, 2), mrpGst: fmt(num(s.mrp) - mrpBase, 2),
+      itIncome: s.itIncome, itRegime: s.itRegime, setItIncome: this.h('itIncome'), setItRegime: this.h('itRegime'),
+      itTax: fmt(tax), itCess: fmt(cess), itTotal: fmt(tax + cess),
+      tdsAmt: s.tdsAmt, tdsRate: s.tdsRate, setTdsAmt: this.h('tdsAmt'), setTdsRate: this.h('tdsRate'),
+      tdsOut: fmt(tds), tdsNet: fmt(num(s.tdsAmt) - tds),
+      hraSalary: s.hraSalary, hraRecv: s.hraRecv, hraRent: s.hraRent, hraMetro: s.hraMetro,
+      setHraSalary: this.h('hraSalary'), setHraRecv: this.h('hraRecv'), setHraRent: this.h('hraRent'), setHraMetro: this.h('hraMetro'),
+      hraExempt: fmt(exempt), hraTaxable: fmt(Math.max(0, num(s.hraRecv) - exempt)),
+      emiP: s.emiP, emiR: s.emiR, emiN: s.emiN, setEmiP: this.h('emiP'), setEmiR: this.h('emiR'), setEmiN: this.h('emiN'),
+      emiOut: fmt(emi), emiInt: fmt(emi * n - P), emiTot: fmt(emi * n),
+      instP: s.instP, instR: s.instR, instE: s.instE, setInstP: this.h('instP'), setInstR: this.h('instR'), setInstE: this.h('instE'),
+      instOut: instOut,
+      nscAmt: s.nscAmt, setNscAmt: this.h('nscAmt'),
+      nscOut: fmt(nsc), nscInt: fmt(nsc - num(s.nscAmt)),
+      npRev: s.npRev, npExp: s.npExp, setNpRev: this.h('npRev'), setNpExp: this.h('npExp'),
+      npOut: fmt(np), npMargin: num(s.npRev) > 0 ? (np / num(s.npRev) * 100).toFixed(1) + '%' : '—',
+      nwAssets: s.nwAssets, nwLiab: s.nwLiab, setNwAssets: this.h('nwAssets'), setNwLiab: this.h('nwLiab'),
+      nwOut: fmt(nw)
+    };
+  }
+}
+</script>
+</body>
+</html>

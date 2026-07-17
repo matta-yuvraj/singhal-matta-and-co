@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    html,body{margin:0;padding:0}
+    a{color:#0B1B2E;text-decoration:none}
+    a:hover{color:#A8823F}
+  </style>
+</helmet>
+<div style="font-family:'Archivo',sans-serif;background:#071223;color:#8FA1B8">
+  <div style="max-width:1240px;margin:0 auto;box-sizing:border-box;padding:80px 5vw 60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:52px">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:600;color:#FFFFFF;line-height:1.15">Singhal Matta &amp; Co.</div>
+      <div style="font-size:10px;letter-spacing:0.26em;text-transform:uppercase;color:#B49659;margin-top:6px;font-weight:600">Chartered Accountants</div>
+      <div style="width:44px;height:2px;background:#C9A45C;margin:22px 0"></div>
+      <p style="font-size:14px;line-height:1.75;margin:0;color:#8FA1B8;max-width:300px">Serving large companies with international operations, owner-managed businesses and SMEs since 1973.</p>
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#D3B577;font-weight:600;margin-bottom:22px">Quick Links</div>
+      <div style="display:flex;flex-direction:column;gap:13px">
+        <a href="Home.dc.html" style="color:#C9CFDA;font-size:14px" style-hover="color:#D3B577">Home</a>
+        <a href="Team.dc.html" style="color:#C9CFDA;font-size:14px" style-hover="color:#D3B577">Our Team</a>
+        <a href="Knowledge Bank.dc.html" style="color:#C9CFDA;font-size:14px" style-hover="color:#D3B577">Knowledge Bank</a>
+        <a href="Careers.dc.html" style="color:#C9CFDA;font-size:14px" style-hover="color:#D3B577">Careers</a>
+        <a href="Disclaimer.dc.html" style="color:#C9CFDA;font-size:14px" style-hover="color:#D3B577">Disclaimer</a>
+        <a href="Contact.dc.html" style="color:#C9CFDA;font-size:14px" style-hover="color:#D3B577">Contact Us</a>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#D3B577;font-weight:600;margin-bottom:22px">Services</div>
+      <div style="display:flex;flex-direction:column;gap:13px">
+        <a href="Services.dc.html#audit" style="color:#C9CFDA;font-size:14px" style-hover="color:#D3B577">Audit &amp; Assurance</a>
+        <a href="Services.dc.html#income-tax" style="color:#C9CFDA;font-size:14px" style-hover="color:#D3B577">Income Tax</a>
+        <a href="Services.dc.html#gst" style="color:#C9CFDA;font-size:14px" style-hover="color:#D3B577">GST &amp; Indirect Taxes</a>
+        <a href="Services.dc.html#accounting" style="color:#C9CFDA;font-size:14px" style-hover="color:#D3B577">Accounting Services</a>
+        <a href="Services.dc.html" style="color:#C9CFDA;font-size:14px" style-hover="color:#D3B577">View all services</a>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#D3B577;font-weight:600;margin-bottom:22px">Head Office</div>
+      <div style="display:flex;flex-direction:column;gap:13px;font-size:14px;line-height:1.7">
+        <div style="color:#C9CFDA">B-21, Lajpat Nagar-I,<br>New Delhi – 110024</div>
+        <a href="tel:+911140502921" style="color:#C9CFDA" style-hover="color:#D3B577">+91-11-40502921</a>
+        <a href="tel:+919811711531" style="color:#C9CFDA" style-hover="color:#D3B577">+91-9811711531</a>
+        <a href="mailto:puneet.matta@gmail.com" style="color:#C9CFDA" style-hover="color:#D3B577">puneet.matta@gmail.com</a>
+      </div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.09)">
+    <div style="max-width:1240px;margin:0 auto;box-sizing:border-box;padding:22px 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font-size:12.5px;color:#6E8098">
+      <div>© {{ year }} Singhal Matta &amp; Co. | Chartered Accountants</div>
+      <div style="letter-spacing:0.18em;text-transform:uppercase;font-size:10.5px;color:#B49659;font-weight:600">Est. 1973 · New Delhi</div>
+    </div>
+  </div>
+  <div style="border-top:1px solid rgba(255,255,255,0.06);text-align:center;padding:16px 5vw;font-size:13.5px;color:#4C5B6E">Designed by YAX TECH WORKS · <a href="mailto:yaxtechworks@gmail.com" style="color:#4C5B6E" style-hover="color:#D3B577">yaxtechworks@gmail.com</a></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:480}}">
+class Component extends DCLogic {
+  renderVals() {
+    return { year: new Date().getFullYear() };
+  }
+}
+</script>
+</body>
+</html>

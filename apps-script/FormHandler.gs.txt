@@ -1,0 +1,88 @@
+/**
+ * ============================================================================
+ * Singhal Matta & Co. — Form submissions → Google Sheet + Email (FREE)
+ * ============================================================================
+ * Replaces Web3Forms. Runs entirely free on Google's servers — handles
+ * Enquiry, Contact, and Careers forms (including résumé file uploads).
+ *
+ * ONE-TIME SETUP
+ * 1. Go to sheets.google.com → create a blank sheet. Name it "Form Submissions".
+ * 2. In Row 1 add headers: Date | Form | Name | Email | Phone | Subject | Message | Extra | ResumeLink
+ * 3. Extensions → Apps Script. Delete starter code, paste this ENTIRE file, Save.
+ * 4. Click Deploy → New deployment → gear icon → select "Web app".
+ *      Execute as: Me
+ *      Who has access: Anyone
+ *    Click Deploy → Authorize (approve the permissions prompt).
+ * 5. Copy the "Web app URL" it gives you (ends in /exec).
+ * 6. Send me that URL — I'll paste it into forms.js in the website so all
+ *    three forms (Enquiry, Contact, Careers) submit here instead of Web3Forms.
+ *
+ * WHAT IT DOES ON EACH SUBMISSION
+ *   - Appends a row to the Sheet with all field data.
+ *   - If a résumé file was uploaded, saves it to a Google Drive folder
+ *     ("Career Applications") and stores a link in the sheet.
+ *   - Sends an email to EMAIL_TO with all the submitted details.
+ * ============================================================================
+ */
+
+const SHEET_NAME = "Sheet1"; // change if your tab is named differently
+const EMAIL_TO = "paritysportsservices@gmail.com";
+const DRIVE_FOLDER_NAME = "Career Applications";
+
+function doPost(e) {
+  try {
+    const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
+    const params = e.parameter || {};
+    const formType = params.formType || "Website Form";
+
+    let resumeLink = "";
+    if (e.files && e.files.resume) {
+      const file = e.files.resume;
+      const folder = getOrCreateFolder(DRIVE_FOLDER_NAME);
+      const blob = Utilities.newBlob(
+        Utilities.base64Decode(file.bytes), file.mimeType, file.name
+      );
+      const saved = folder.createFile(blob);
+      resumeLink = saved.getUrl();
+    }
+
+    const row = [
+      new Date(),
+      formType,
+      params.name || (params.firstName ? params.firstName + " " + (params.lastName || "") : ""),
+      params.email || "",
+      params.phone || params.mobile || "",
+      params.subject || params.position || "",
+      params.message || params.comments || "",
+      JSON.stringify(params),
+      resumeLink
+    ];
+    sheet.appendRow(row);
+
+    sendNotification(formType, params, resumeLink);
+
+    return ContentService.createTextOutput(JSON.stringify({ success: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService.createTextOutput(JSON.stringify({ success: false, message: String(err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function sendNotification(formType, p, resumeLink) {
+  const lines = [];
+  lines.push("New submission: " + formType);
+  lines.push("");
+  Object.keys(p).forEach((k) => lines.push(k + ": " + p[k]));
+  if (resumeLink) lines.push("Resume: " + resumeLink);
+  MailApp.sendEmail({
+    to: EMAIL_TO,
+    subject: "Website — " + formType + " — Singhal Matta & Co.",
+    body: lines.join("\n")
+  });
+}
+
+function getOrCreateFolder(name) {
+  const folders = DriveApp.getFoldersByName(name);
+  return folders.hasNext() ? folders.next() : DriveApp.createFolder(name);
+}
