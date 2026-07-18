@@ -117,7 +117,18 @@ function doPost(e) {
 
       const selfieUrl = saveSelfie(selfieB64, date + " " + time + " — " + name + " — " + type + ".jpg");
 
-      sheet.appendRow([date, day, time, type, name, place, remarks, selfieUrl, mapsLinkCell(p.gps)]);
+      const location = mapsLinkCell(p.gps);
+      sheet.appendRow([date, day, time, type, name, place, remarks, selfieUrl, location]);
+
+      // If the location is a HYPERLINK formula, write it explicitly as a
+      // formula on the cell just appended. appendRow does not reliably coerce
+      // a leading-"=" string into a live formula (it can land as literal
+      // text), so the Location column would otherwise show the raw
+      // =HYPERLINK(...) text instead of a clickable link. setFormula is
+      // unambiguous. Plain "Not available" is left as the appended text.
+      if (location.indexOf("=HYPERLINK(") === 0) {
+        sheet.getRange(sheet.getLastRow(), 9).setFormula(location);
+      }
 
       // Echo the server-stamped values so the page can show the employee
       // exactly what was recorded — the numbers on screen ARE the row.
