@@ -76,7 +76,7 @@
 
           <div style="border:1px solid #E7E2D8;border-left:2px solid #C9A45C;background:#FBFAF7;padding:16px 20px;margin-bottom:32px;display:flex;gap:14px;align-items:flex-start">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
-            <p style="font-size:13.5px;line-height:1.7;color:#46535F;margin:0">The <strong>date, day and time are stamped by the office server</strong> when you press submit — they cannot be typed, chosen or backdated. Your <strong>live selfie</strong> and <strong>location</strong> are recorded with the entry, and <strong>every selfie is checked automatically: it must clearly show your face</strong>, or it is rejected on the spot. By submitting, you consent to this.</p>
+            <p style="font-size:13.5px;line-height:1.7;color:#46535F;margin:0">The <strong>date, day and time are stamped by the office server</strong> when you press submit — they cannot be typed, chosen or backdated. Your <strong>live selfie</strong> and <strong>location</strong> are recorded with the entry, and <strong>every selfie is checked automatically: your full face — forehead to chin — must be clearly visible in the frame</strong>, or it is rejected on the spot. By submitting, you consent to this.</p>
           </div>
 
           <form onSubmit="{{ submit }}" style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
@@ -128,7 +128,7 @@
                   <canvas id="att-canvas" style="display:none"></canvas>
                   <div id="att-cam-empty" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:34px 16px;text-align:center">
                     <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
-                    <div style="font-size:13.5px;color:#46535F;line-height:1.6;max-width:300px">Your selfie must be taken <strong>live, here, now</strong>, and must <strong>clearly show your face</strong> — photos of walls, desks or plants are detected and rejected automatically. Uploading a saved photo is not possible on this page.</div>
+                    <div style="font-size:13.5px;color:#46535F;line-height:1.6;max-width:300px">Your selfie must be taken <strong>live, here, now</strong>, and must show your <strong>full face — forehead to chin</strong>. Walls, desks, plants and half-cropped faces are detected and rejected automatically. Uploading a saved photo is not possible on this page.</div>
                   </div>
                 </div>
                 <div style="display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap">
@@ -210,6 +210,41 @@ class Component extends DCLogic {
       minDetectionConfidence: 0.5
     });
     return this._detector;
+  }
+
+  // The full-face policy, in one place. A detection alone is not enough — the
+  // detector happily fires on a forehead at the edge of the frame. It also
+  // regresses six facial keypoints (both eyes, nose, mouth, both ear
+  // tragions); when part of the face is cut off by the frame, the hidden
+  // features land OUTSIDE the image bounds. So a selfie passes only when the
+  // whole face box and all six keypoints sit inside the frame.
+  _assessFace(detections, w, h) {
+    if (!detections.length) {
+      return { ok: false, msg: 'No face detected. The selfie must clearly show YOUR face — not the wall, the desk or the plant. Point the camera at yourself and capture again.' };
+    }
+    let best = detections[0];
+    for (const d of detections) {
+      if (d.boundingBox && d.boundingBox.width > best.boundingBox.width) best = d;
+    }
+    const box = best.boundingBox || {};
+    if (!box.width || box.width < w * 0.15) {
+      return { ok: false, msg: 'A face was found but it is too small — hold the phone at arm\'s length so your face fills the frame, then capture again.' };
+    }
+    const mx = w * 0.015, my = h * 0.015;
+    const boxInside = box.originX >= mx && box.originY >= my &&
+      box.originX + box.width <= w - mx && box.originY + box.height <= h - my;
+    // Keypoints are normalised 0..1 relative to the image.
+    const kps = best.keypoints || [];
+    const kpsInside = kps.length >= 6 &&
+      kps.every((k) => k.x >= 0.01 && k.x <= 0.99 && k.y >= 0.01 && k.y <= 0.99);
+    if (!boxInside || !kpsInside) {
+      return { ok: false, msg: 'Your FULL face must be inside the frame — forehead to chin, both eyes, nose and mouth. Centre your face in the camera and capture again.' };
+    }
+    const score = (best.categories && best.categories[0] && best.categories[0].score) || 0;
+    if (score < 0.7) {
+      return { ok: false, msg: 'Your face is not clearly visible. Face the camera straight on in good light, then capture again.' };
+    }
+    return { ok: true };
   }
 
   componentWillUnmount() { this._stopStream(); }
@@ -295,14 +330,9 @@ class Component extends DCLogic {
         return;
       }
       const found = detector.detect(canvas).detections || [];
-      // A real selfie puts the face front and centre; require the face box to
-      // span at least 15% of the frame width so a person walking past in the
-      // background does not count.
-      const facePresent = found.some((d) => d.boundingBox && d.boundingBox.width >= w * 0.15);
-      if (!facePresent) {
-        this._status(found.length
-          ? 'A face was found but it is too small — hold the phone at arm\'s length so your face fills the frame, then capture again.'
-          : 'No face detected. The selfie must clearly show YOUR face — not the wall, the desk or the plant. Point the camera at yourself and capture again.', true);
+      const verdict = this._assessFace(found, w, h);
+      if (!verdict.ok) {
+        this._status(verdict.msg, true);
         return; // camera stays live for the retake
       }
 

@@ -170,10 +170,14 @@ localhost).
 **Every capture passes a face check** (MediaPipe face detector, pinned at
 `@mediapipe/tasks-vision@0.10.14`, model from Google's model bucket). It runs
 entirely in the employee's browser — the photo never leaves the device for the
-check — and the selfie is rejected unless a face spanning at least 15% of the
-frame width is found, so photos of walls, desks and plants, or a colleague far
-in the background, do not pass. On rejection the camera stays live and the page
-says exactly what to fix. The detector loads from the CDN while the camera
+check — and the selfie is rejected unless the FULL face is in frame: the face
+box must span at least 15% of the frame width, the box and all six regressed
+facial keypoints (both eyes, nose, mouth, both ear tragions) must sit inside
+the image bounds, and detection confidence must reach 0.7. A forehead-only or
+half-cropped face regresses its hidden features outside the frame and fails the
+containment check; walls, desks, plants and colleagues far in the background
+fail earlier. On rejection the camera stays live and the page says exactly
+what to fix. The detector loads from the CDN while the camera
 warms up; if it cannot load, capture is blocked (fail-closed) with a
 check-your-connection message.
 
