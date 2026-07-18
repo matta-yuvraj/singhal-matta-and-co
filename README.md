@@ -167,6 +167,16 @@ a previously clicked photo cannot be attached. The capture is watermarked with
 the name and local time, and the camera requires HTTPS (fine on Vercel and on
 localhost).
 
+**Every capture passes a face check** (MediaPipe face detector, pinned at
+`@mediapipe/tasks-vision@0.10.14`, model from Google's model bucket). It runs
+entirely in the employee's browser — the photo never leaves the device for the
+check — and the selfie is rejected unless a face spanning at least 15% of the
+frame width is found, so photos of walls, desks and plants, or a colleague far
+in the background, do not pass. On rejection the camera stays live and the page
+says exactly what to fix. The detector loads from the CDN while the camera
+warms up; if it cannot load, capture is blocked (fail-closed) with a
+check-your-connection message.
+
 **Anti-fraud model** (see `apps-script/AttendanceHandler.gs.txt` for details):
 
 - The **server stamps date, day and time** in IST. The browser never sends them,
@@ -186,8 +196,11 @@ localhost).
 **Honest limits:** the access code is shared, not per-person, so it identifies
 "someone from the firm", not which employee; and while the page offers no way to
 attach an old photo, a determined technical person could still craft a direct
-POST. The server checks make that unattractive, not impossible. For per-employee
-identity you would need real accounts (a different architecture).
+POST. The server checks make that unattractive, not impossible. The face check
+runs client-side, so it binds honest users, not attackers — and it verifies *a*
+face is present, not *whose* face it is. For per-employee identity or face
+matching you would need real accounts and a paid vision service (a different
+architecture).
 
 ### Setup
 

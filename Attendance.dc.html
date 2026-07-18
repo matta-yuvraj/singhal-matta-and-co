@@ -76,7 +76,7 @@
 
           <div style="border:1px solid #E7E2D8;border-left:2px solid #C9A45C;background:#FBFAF7;padding:16px 20px;margin-bottom:32px;display:flex;gap:14px;align-items:flex-start">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
-            <p style="font-size:13.5px;line-height:1.7;color:#46535F;margin:0">The <strong>date, day and time are stamped by the office server</strong> when you press submit — they cannot be typed, chosen or backdated. Your <strong>live selfie</strong> and <strong>location</strong> are recorded with the entry. By submitting, you consent to this.</p>
+            <p style="font-size:13.5px;line-height:1.7;color:#46535F;margin:0">The <strong>date, day and time are stamped by the office server</strong> when you press submit — they cannot be typed, chosen or backdated. Your <strong>live selfie</strong> and <strong>location</strong> are recorded with the entry, and <strong>every selfie is checked automatically: it must clearly show your face</strong>, or it is rejected on the spot. By submitting, you consent to this.</p>
           </div>
 
           <form onSubmit="{{ submit }}" style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
@@ -128,7 +128,7 @@
                   <canvas id="att-canvas" style="display:none"></canvas>
                   <div id="att-cam-empty" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:34px 16px;text-align:center">
                     <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#A8823F" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
-                    <div style="font-size:13.5px;color:#46535F;line-height:1.6;max-width:300px">Your selfie must be taken <strong>live, here, now</strong>. Uploading a saved photo is not possible on this page.</div>
+                    <div style="font-size:13.5px;color:#46535F;line-height:1.6;max-width:300px">Your selfie must be taken <strong>live, here, now</strong>, and must <strong>clearly show your face</strong> — photos of walls, desks or plants are detected and rejected automatically. Uploading a saved photo is not possible on this page.</div>
                   </div>
                 </div>
                 <div style="display:flex;gap:12px;justify-content:center;margin-top:16px;flex-wrap:wrap">
@@ -166,6 +166,50 @@ class Component extends DCLogic {
   componentDidMount() {
     this._stream = null;   // live camera stream
     this._photo = null;    // captured JPEG data URL — the only way a photo exists here
+    this._busy = false;    // guards against double-taps on Capture
+  }
+
+  // ---- Face verification ----------------------------------------------------
+  // Every capture is checked by MediaPipe's face detector, running entirely in
+  // this browser (no photo leaves the device for the check). A selfie is
+  // accepted only if it contains a face that is close enough to the camera —
+  // walls, plants and over-the-shoulder shots of the room are rejected with
+  // the camera still live, so the employee just reframes and captures again.
+  //
+  // The module is loaded via an injected <script type="module"> rather than
+  // dynamic import(), because this component script is evaluated by the page
+  // framework and import() is not available in every engine's eval context.
+  _loadVision() {
+    if (window.__mpVisionPromise) return window.__mpVisionPromise;
+    window.__mpVisionPromise = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.type = 'module';
+      s.textContent =
+        "import * as v from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';" +
+        "window.__mpVision = v; window.dispatchEvent(new Event('mp-vision-ready'));";
+      window.addEventListener('mp-vision-ready', () => resolve(window.__mpVision), { once: true });
+      setTimeout(() => reject(new Error('Face checker took too long to load.')), 25000);
+      document.head.appendChild(s);
+    });
+    // A failed load must not poison every later attempt — clear so Capture retries.
+    window.__mpVisionPromise.catch(() => { window.__mpVisionPromise = null; });
+    return window.__mpVisionPromise;
+  }
+
+  async _ensureDetector() {
+    if (this._detector) return this._detector;
+    const mp = await this._loadVision();
+    const fileset = await mp.FilesetResolver.forVisionTasks(
+      'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+    );
+    this._detector = await mp.FaceDetector.createFromOptions(fileset, {
+      baseOptions: {
+        modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite'
+      },
+      runningMode: 'IMAGE',
+      minDetectionConfidence: 0.5
+    });
+    return this._detector;
   }
 
   componentWillUnmount() { this._stopStream(); }
@@ -188,7 +232,7 @@ class Component extends DCLogic {
       photo.src = this._photo; photo.style.display = 'block';
       video.style.display = 'none'; empty.style.display = 'none';
       btn.style.display = 'none'; retake.style.display = 'inline-block';
-      this._status('Selfie captured. It will be submitted with this entry.');
+      this._status('Face verified ✓ — selfie captured. It will be submitted with this entry.');
     } else if (this._stream) {
       video.srcObject = this._stream; video.play();
       video.style.display = 'block'; photo.style.display = 'none'; empty.style.display = 'none';
@@ -215,6 +259,9 @@ class Component extends DCLogic {
         video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } },
         audio: false
       });
+      // Warm the face checker while the employee frames themselves, so the
+      // check at capture time is instant. Failures surface at capture instead.
+      this._ensureDetector().catch(() => {});
       this._syncCamUI();
     } catch (err) {
       const msg = err && err.name === 'NotAllowedError'
@@ -226,30 +273,58 @@ class Component extends DCLogic {
     }
   }
 
-  _capture() {
+  async _capture() {
+    if (this._busy) return;
     const video = this._el('att-video'), canvas = this._el('att-canvas');
     if (!video.videoWidth) { this._status('Camera is still starting — try again in a second.', true); return; }
-    const w = Math.min(video.videoWidth, 1080);
-    const h = Math.round(video.videoHeight * (w / video.videoWidth));
-    canvas.width = w; canvas.height = h;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(video, 0, 0, w, h);
-    // Burn who + when into the pixels. The authoritative time is stamped by
-    // the server; this overlay makes the photo self-describing when someone
-    // scrolls the Drive folder months later.
-    const nameVal = (document.getElementById('a-name') || {}).value || '';
-    const stamp = (nameVal ? nameVal + '  ·  ' : '') +
-      new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-    const bar = Math.max(40, Math.round(h * 0.075));
-    ctx.fillStyle = 'rgba(7,18,35,0.72)';
-    ctx.fillRect(0, h - bar, w, bar);
-    ctx.fillStyle = '#EDF1F6';
-    ctx.font = '600 ' + Math.round(bar * 0.42) + 'px Archivo, sans-serif';
-    ctx.textBaseline = 'middle';
-    ctx.fillText(stamp, 16, h - bar / 2);
-    this._photo = canvas.toDataURL('image/jpeg', 0.85);
-    this._stopStream();
-    this._syncCamUI();
+    this._busy = true;
+    try {
+      const w = Math.min(video.videoWidth, 1080);
+      const h = Math.round(video.videoHeight * (w / video.videoWidth));
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(video, 0, 0, w, h);
+
+      // ---- Face gate: no clearly visible face, no selfie. ----
+      this._status('Checking that your face is clearly visible…');
+      let detector;
+      try {
+        detector = await this._ensureDetector();
+      } catch (err) {
+        this._status('Could not load the face checker — check your internet connection and press Capture again.', true);
+        return;
+      }
+      const found = detector.detect(canvas).detections || [];
+      // A real selfie puts the face front and centre; require the face box to
+      // span at least 15% of the frame width so a person walking past in the
+      // background does not count.
+      const facePresent = found.some((d) => d.boundingBox && d.boundingBox.width >= w * 0.15);
+      if (!facePresent) {
+        this._status(found.length
+          ? 'A face was found but it is too small — hold the phone at arm\'s length so your face fills the frame, then capture again.'
+          : 'No face detected. The selfie must clearly show YOUR face — not the wall, the desk or the plant. Point the camera at yourself and capture again.', true);
+        return; // camera stays live for the retake
+      }
+
+      // Burn who + when into the pixels. The authoritative time is stamped by
+      // the server; this overlay makes the photo self-describing when someone
+      // scrolls the Drive folder months later.
+      const nameVal = (document.getElementById('a-name') || {}).value || '';
+      const stamp = (nameVal ? nameVal + '  ·  ' : '') +
+        new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+      const bar = Math.max(40, Math.round(h * 0.075));
+      ctx.fillStyle = 'rgba(7,18,35,0.72)';
+      ctx.fillRect(0, h - bar, w, bar);
+      ctx.fillStyle = '#EDF1F6';
+      ctx.font = '600 ' + Math.round(bar * 0.42) + 'px Archivo, sans-serif';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(stamp, 16, h - bar / 2);
+      this._photo = canvas.toDataURL('image/jpeg', 0.85);
+      this._stopStream();
+      this._syncCamUI();
+    } finally {
+      this._busy = false;
+    }
   }
 
   _gps() {
