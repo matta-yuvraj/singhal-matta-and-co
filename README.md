@@ -193,8 +193,13 @@ check-your-connection message.
 - All fields are re-validated server-side; the selfie must be a JPEG; values are
   sanitised against spreadsheet formula injection; a hidden honeypot field
   swallows bots; a script lock prevents race-condition duplicates.
-- Best-effort **GPS coordinates** are recorded (or "Not available"). The page
-  discloses to the employee that photo, time and location are being recorded.
+- Best-effort **GPS coordinates** are recorded as a clickable Google Maps link
+  (or "Not available") — click the Location cell in the sheet to open the spot
+  directly. The link is a `=HYPERLINK()` formula the server builds itself from
+  parsed, range-checked lat/lng; the client-supplied text is never dropped
+  into the formula unvalidated, so a crafted request cannot inject a formula
+  via this field. The page discloses to the employee that photo, time and
+  location are being recorded.
 - Selfies land in a private **"Attendance Selfies"** Drive folder that is never
   publicly shared. Links in the sheet open only for the script owner.
 
