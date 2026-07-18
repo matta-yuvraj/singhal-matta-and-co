@@ -151,11 +151,14 @@ it there and redeploy (see the warning above).
 
 `web3forms.js` is the previous backend, kept for reference. Nothing imports it.
 
-## Employee attendance (`/attendance` — unlisted)
+## Employee attendance (`/attendance` — low-profile)
 
-An internal register at `/attendance` (`Attendance.dc.html`). It is deliberately
-absent from the navigation, the sitemap and robots.txt — share the URL with staff
-directly. The page carries `noindex, nofollow`.
+An internal register at `/attendance` (`Attendance.dc.html`). Not in the main
+navigation — the only link on the whole site is a small "Staff Attendance" line
+in the footer's bottom bar, styled to blend in rather than invite clicks from a
+client browsing the site. It's absent from the sitemap and robots.txt, and the
+page itself carries `noindex, nofollow`, so it stays out of search results
+regardless of the footer link.
 
 Employees fill it twice daily (Time In on arrival, Time Out on leaving) with:
 name, place/client, remarks, and a **live selfie**. There is no file input on the
