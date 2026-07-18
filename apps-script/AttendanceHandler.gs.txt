@@ -73,8 +73,8 @@ function doPost(e) {
     const remarks = clean(p.remarks, MAX_REMARKS);
     const type = String(p.entryType || "");
 
-    if (!name || !place || !remarks) {
-      return json({ success: false, message: "Every field is required — name, place, remarks and selfie." });
+    if (!name || !place) {
+      return json({ success: false, message: "Name and place of working are required." });
     }
     if (type !== "Time In" && type !== "Time Out") {
       return json({ success: false, message: "Choose Time In or Time Out." });

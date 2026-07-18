@@ -161,7 +161,8 @@ page itself carries `noindex, nofollow`, so it stays out of search results
 regardless of the footer link.
 
 Employees fill it twice daily (Time In on arrival, Time Out on leaving) with:
-name, place/client, remarks, and a **live selfie**. There is no file input on the
+name, place/client and a **live selfie** — all required — plus optional remarks.
+There is no file input on the
 page — the photo can only be captured from the camera stream via getUserMedia, so
 a previously clicked photo cannot be attached. The capture is watermarked with
 the name and local time, and the camera requires HTTPS (fine on Vercel and on
