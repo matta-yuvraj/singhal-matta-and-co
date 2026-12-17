@@ -115,10 +115,7 @@
               <textarea id="a-rem" name="remarks" rows="3" placeholder="Work carried out / to be carried out today" style="border:1px solid #D8D2C4;background:#FFFFFF;padding:14px 16px;font-family:inherit;font-size:14.5px;color:#0B1B2E;resize:vertical;box-sizing:border-box;width:100%" style-focus="border-color:#C9A45C;outline:2px solid #C9A45C;outline-offset:-1px"></textarea>
             </div>
 
-            <!-- SELFIE — live camera only. There is deliberately NO file input
-                 on this page: the photo can only come off the camera stream,
-                 so yesterday's photo or a gallery image physically cannot be
-                 attached. -->
+            <!-- SELFIE: live camera only, no file upload -->
             <div style="display:flex;flex-direction:column;gap:8px;grid-column:1/-1">
               <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;font-weight:600;color:#33404E">Live selfie at the place of work*</div>
               <div style="border:1px dashed #C9A45C;background:#FBFAF7;padding:18px;box-sizing:border-box">
@@ -156,8 +153,7 @@
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script>
-// Paste the Apps Script Web App URL (ends in /exec) from
-// apps-script/AttendanceHandler.gs.txt here:
+// Apps Script web app URL (apps-script/AttendanceHandler.gs.txt)
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwxc2Ds3iIr78fy48DM9iEz4BaOChlgxx6mHMDuqWrfA1QKSuB3WfhoBD4zBAu6uXAg/exec";
 
 class Component extends DCLogic {
@@ -165,20 +161,12 @@ class Component extends DCLogic {
 
   componentDidMount() {
     this._stream = null;   // live camera stream
-    this._photo = null;    // captured JPEG data URL — the only way a photo exists here
+    this._photo = null;    // captured JPEG data URL
     this._busy = false;    // guards against double-taps on Capture
   }
 
-  // ---- Face verification ----------------------------------------------------
-  // Every capture is checked by MediaPipe's face detector, running entirely in
-  // this browser (no photo leaves the device for the check). A selfie is
-  // accepted only if it contains a face that is close enough to the camera —
-  // walls, plants and over-the-shoulder shots of the room are rejected with
-  // the camera still live, so the employee just reframes and captures again.
-  //
-  // The module is loaded via an injected <script type="module"> rather than
-  // dynamic import(), because this component script is evaluated by the page
-  // framework and import() is not available in every engine's eval context.
+  // Face check with MediaPipe, run in the browser. Loaded through an injected
+  // <script type="module"> because import() isn't available in the page's eval context.
   _loadVision() {
     if (window.__mpVisionPromise) return window.__mpVisionPromise;
     window.__mpVisionPromise = new Promise((resolve, reject) => {
@@ -191,7 +179,7 @@ class Component extends DCLogic {
       setTimeout(() => reject(new Error('Face checker took too long to load.')), 25000);
       document.head.appendChild(s);
     });
-    // A failed load must not poison every later attempt — clear so Capture retries.
+    // Clear on failure so the next capture retries the load.
     window.__mpVisionPromise.catch(() => { window.__mpVisionPromise = null; });
     return window.__mpVisionPromise;
   }
@@ -212,12 +200,8 @@ class Component extends DCLogic {
     return this._detector;
   }
 
-  // The full-face policy, in one place. A detection alone is not enough — the
-  // detector happily fires on a forehead at the edge of the frame. It also
-  // regresses six facial keypoints (both eyes, nose, mouth, both ear
-  // tragions); when part of the face is cut off by the frame, the hidden
-  // features land OUTSIDE the image bounds. So a selfie passes only when the
-  // whole face box and all six keypoints sit inside the frame.
+  // Full face required: the face box and all six keypoints must be inside the frame
+  // (a cut-off face puts keypoints outside it).
   _assessFace(detections, w, h) {
     if (!detections.length) {
       return { ok: false, msg: 'No face detected. The selfie must clearly show YOUR face — not the wall, the desk or the plant. Point the camera at yourself and capture again.' };
@@ -255,9 +239,7 @@ class Component extends DCLogic {
     if (this._stream) { this._stream.getTracks().forEach((t) => t.stop()); this._stream = null; }
   }
 
-  // Re-render (setState) can rebuild the DOM subtree, which drops the video's
-  // srcObject and our imperative show/hide state. Everything visual about the
-  // camera is therefore restored from instance fields in one place.
+  // Re-renders drop the video's srcObject, so camera UI state is restored here.
   _syncCamUI() {
     const video = this._el('att-video'), photo = this._el('att-photo'),
       empty = this._el('att-cam-empty'), btn = this._el('att-cam-btn'),
@@ -294,8 +276,7 @@ class Component extends DCLogic {
         video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } },
         audio: false
       });
-      // Warm the face checker while the employee frames themselves, so the
-      // check at capture time is instant. Failures surface at capture instead.
+      // Preload the face checker while the camera starts.
       this._ensureDetector().catch(() => {});
       this._syncCamUI();
     } catch (err) {
@@ -320,7 +301,7 @@ class Component extends DCLogic {
       const ctx = canvas.getContext('2d');
       ctx.drawImage(video, 0, 0, w, h);
 
-      // ---- Face gate: no clearly visible face, no selfie. ----
+      // Face gate: no clearly visible face, no selfie.
       this._status('Checking that your face is clearly visible…');
       let detector;
       try {
@@ -336,9 +317,7 @@ class Component extends DCLogic {
         return; // camera stays live for the retake
       }
 
-      // Burn who + when into the pixels. The authoritative time is stamped by
-      // the server; this overlay makes the photo self-describing when someone
-      // scrolls the Drive folder months later.
+      // Stamp name and time onto the photo (the saved time comes from the server).
       const nameVal = (document.getElementById('a-name') || {}).value || '';
       const stamp = (nameVal ? nameVal + '  ·  ' : '') +
         new Date().toLocaleString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });

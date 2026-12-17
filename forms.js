@@ -1,23 +1,10 @@
-// ============================================================================
-// Singhal Matta & Co. — form submission handler (Google Apps Script)
-// ----------------------------------------------------------------------------
-// The Home, Contact and Careers forms all call sendEnquiry() from here. It
-// posts to the Apps Script Web App in apps-script/FormHandler.gs.txt, which
-// logs the submission to a Google Sheet, saves any résumé to Drive, and emails
-// the details. Free, with no attachment limits.
-//
-// SETUP: deploy the Apps Script as a Web App and paste its /exec URL below.
-// See the "Google Sheets form backend" section of README.md.
-// ============================================================================
+// Form submission for the Home, Contact and Careers forms.
+// Posts to the Apps Script web app (apps-script/FormHandler.gs.txt), which saves
+// each submission to a Google Sheet, stores résumés in Drive and emails the details.
 
 export const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzLEkXmaK8b-TOBMggG_zzoLdy4Wppk7U4wZ4ZXBnWcTt35raviqzDpjAFS0scP2m5MTg/exec";
 
-/**
- * Submits a form to the Apps Script endpoint.
- * @param {HTMLFormElement} formEl  the <form> being submitted
- * @param {string} formType         which form it came from, e.g. "Career application"
- * @returns {Promise<true>}         resolves on success, throws with a message otherwise
- */
+/** Submits a form to the Apps Script endpoint. */
 export async function sendEnquiry(formEl, formType) {
   if (!SCRIPT_URL || SCRIPT_URL.indexOf("REPLACE_WITH_") === 0) {
     throw new Error(
@@ -25,14 +12,11 @@ export async function sendEnquiry(formEl, formType) {
     );
   }
 
-  // Sent as application/x-www-form-urlencoded rather than FormData. Apps Script
-  // reliably parses this into e.parameter, and it stays a CORS "simple request"
-  // — Apps Script never answers a preflight OPTIONS, so a JSON content type
-  // would be rejected by the browser before it was ever sent.
+  // URL-encoded instead of FormData: keeps it a CORS simple request, since
+  // Apps Script doesn't answer preflight requests.
   const body = new URLSearchParams();
   for (const [key, value] of new FormData(formEl).entries()) {
-    // File entries are handled separately below; Apps Script cannot read them
-    // off a multipart body at all.
+    // Files are sent separately as base64 (Apps Script can't read multipart).
     if (typeof value === "string") body.append(key, value);
   }
   body.append("formType", formType);

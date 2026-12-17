@@ -1,53 +1,9 @@
-/**
- * ============================================================================
- * Singhal Matta & Co. — Employee attendance → Google Sheet + Drive selfies
- * ============================================================================
- * Backend for the unlisted /attendance page. Each submission appends one row:
- *
- *   Date | Day | Time | Type | Name | Place / Client | Remarks | Selfie | Location
- *
- * SECURITY MODEL — read before editing
- * ----------------------------------------------------------------------------
- * 1. THE SERVER STAMPS DATE, DAY AND TIME. The browser never sends them, and
- *    anything a browser did send would be ignored. An employee cannot mark
- *    attendance for yesterday, or claim a 9:00 arrival at 11:30 — the row gets
- *    the moment this script ran, in IST, full stop.
- * 2. ACCESS_CODE lives HERE, server-side. The page never contains it. Anyone
- *    without the code — bots, ex-employees, strangers who find the URL — gets
- *    rejected before a single byte is written.
- * 3. Every field is re-validated here. The page's own "required" checks are
- *    convenience; a crafted POST that skips the page hits the same wall.
- * 4. One row per person per type per day. A second "Time In" for the same name
- *    on the same date is rejected, so nobody can bury a late arrival under a
- *    fresher-looking duplicate.
- * 5. Selfies go to a private Drive folder, NEVER shared "anyone with link".
- *    Only the account that owns this script (and anyone it explicitly shares
- *    the folder with) can open them. Employees' faces are personal data.
- * 6. Cell values are sanitised against spreadsheet formula injection: a value
- *    starting with = + - or @ is stored as text, not executed as a formula.
- *
- * ONE-TIME SETUP
- * ----------------------------------------------------------------------------
- * 1. Create a NEW Google Sheet (do not reuse the forms or knowledge-bank
- *    sheets). Row 1 headers, A→I:
- *      Date | Day | Time | Type | Name | Place / Client | Remarks | Selfie | Location
- * 2. CHANGE ACCESS_CODE BELOW. Pick something employees can type daily but
- *    outsiders can't guess. Share it with staff verbally, never publish it.
- * 3. Extensions → Apps Script → delete starter code → paste this file → Save.
- * 4. Deploy → New deployment → Web app → Execute as: Me / Access: Anyone.
- *    Approve the consent screen (Advanced → Go to … (unsafe) is expected).
- * 5. Copy the /exec URL into SCRIPT_URL near the top of Attendance.dc.html.
- * 6. After ANY later edit here: Deploy → Manage deployments → ✏️ →
- *    Version: New version → Deploy. Saving alone changes nothing live.
- * ============================================================================
- */
-
 const SHEET_NAME = "Sheet1";
 const ACCESS_CODE = "CHANGE-ME-BEFORE-DEPLOYING"; // ← employees type this daily
 const DRIVE_FOLDER_NAME = "Attendance Selfies";
 const TIMEZONE = "Asia/Kolkata";
 
-// Generous but firm caps — nothing legitimate comes close.
+// Input size limits
 const MAX_FIELD = 120;    // name, place
 const MAX_REMARKS = 600;
 const MAX_SELFIE_B64 = 2000000; // ~1.5MB decoded; the page sends ~300KB
@@ -60,8 +16,7 @@ function doPost(e) {
   try {
     const p = (e && e.parameter) || {};
 
-    // Honeypot: the page ships a hidden "website" field no human can see.
-    // Bots fill it. Pretend success so they don't adapt, write nothing.
+    // Honeypot field: bots fill it, people can't see it. Return success, save nothing.
     if (p.website) return json({ success: true });
 
     if (String(p.accessCode || "") !== ACCESS_CODE) {
@@ -87,8 +42,7 @@ function doPost(e) {
     if (selfieB64.length > MAX_SELFIE_B64) {
       return json({ success: false, message: "Selfie image is too large." });
     }
-    // JPEG magic bytes are FF D8 FF → base64 "/9j/". The page always sends
-    // canvas JPEG output, so anything else did not come from the page.
+    // Must be a JPEG (base64 starts with "/9j/"), which is what the page's canvas sends.
     if (selfieB64.indexOf("/9j/") !== 0) {
       return json({ success: false, message: "Selfie must be a camera capture from the attendance page." });
     }
@@ -98,15 +52,14 @@ function doPost(e) {
     const day = Utilities.formatDate(now, TIMEZONE, "EEEE");
     const time = Utilities.formatDate(now, TIMEZONE, "HH:mm:ss");
 
-    // Serialise writers so two simultaneous submissions can't both pass the
-    // duplicate check and both append.
+    // Lock so two submissions at once can't both pass the duplicate check.
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
       const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
       if (!sheet) throw new Error('No tab named "' + SHEET_NAME + '" in this spreadsheet.');
 
-      // One row per person per type per day (case/space-insensitive on name).
+      // One row per person, per type, per day.
       const rows = sheet.getDataRange().getValues();
       const nameKey = norm(name);
       for (let i = 1; i < rows.length; i++) {
@@ -120,18 +73,12 @@ function doPost(e) {
       const location = mapsLinkCell(p.gps);
       sheet.appendRow([date, day, time, type, name, place, remarks, selfieUrl, location]);
 
-      // If the location is a HYPERLINK formula, write it explicitly as a
-      // formula on the cell just appended. appendRow does not reliably coerce
-      // a leading-"=" string into a live formula (it can land as literal
-      // text), so the Location column would otherwise show the raw
-      // =HYPERLINK(...) text instead of a clickable link. setFormula is
-      // unambiguous. Plain "Not available" is left as the appended text.
+      // appendRow can store "=HYPERLINK(...)" as plain text, so set it as a formula.
       if (location.indexOf("=HYPERLINK(") === 0) {
         sheet.getRange(sheet.getLastRow(), 9).setFormula(location);
       }
 
-      // Echo the server-stamped values so the page can show the employee
-      // exactly what was recorded — the numbers on screen ARE the row.
+      // Return the server-stamped values so the page shows exactly what was saved.
       return json({ success: true, date: date, day: day, time: time, type: type });
     } finally {
       lock.releaseLock();
@@ -141,23 +88,6 @@ function doPost(e) {
   }
 }
 
-/**
- * Turns the page's GPS text ("lat, lng (±Nm)") into a clickable Google Maps
- * link in the sheet, so the coordinates don't have to be copy-pasted to be
- * useful.
- *
- * SECURITY: p.gps is client-supplied text from an "Anyone" web app — the
- * same category of input clean() defuses elsewhere because a string starting
- * with "=" becomes a live formula the moment appendRow writes it. A
- * =HYPERLINK(...) cell is deliberate here, so clean() (which only neutralises
- * formulas, it doesn't validate shape) is the wrong tool. Instead the raw
- * text is matched against the EXACT shape the page's _gps() produces and the
- * numbers are range-checked; only a lat/lng that survives both is allowed
- * anywhere near the formula string. Anything else — malformed, out of range,
- * or a crafted request trying to break out of the HYPERLINK() argument —
- * becomes the plain literal "Not available", never a formula built from
- * unvalidated input.
- */
 function mapsLinkCell(raw) {
   const m = /^(-?\d{1,3}(?:\.\d{1,8})?),\s*(-?\d{1,3}(?:\.\d{1,8})?)\s*\(±(\d{1,7})m\)$/.exec(String(raw || "").trim());
   if (!m) return "Not available";
@@ -171,14 +101,7 @@ function mapsLinkCell(raw) {
   return '=HYPERLINK("' + url + '","' + label + '")';
 }
 
-/**
- * One-off utility, NOT called automatically. Rows recorded before this
- * feature shipped have a plain-text Location cell ("lat, lng (±Nm)") instead
- * of a clickable link. To convert existing rows: open this file in the Apps
- * Script editor, choose "backfillMapsLinks" from the function dropdown at
- * the top, and press ▶ once. Rows already converted, or that don't match the
- * expected text shape (including "Not available"), are left untouched.
- */
+/** One-off utility, NOT called automatically. */
 function backfillMapsLinks() {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SHEET_NAME);
   const values = sheet.getDataRange().getValues();
@@ -200,8 +123,7 @@ function backfillMapsLinks() {
 function saveSelfie(b64, filename) {
   const folder = getOrCreateFolder(DRIVE_FOLDER_NAME);
   const blob = Utilities.newBlob(Utilities.base64Decode(b64), "image/jpeg", filename);
-  // Deliberately NOT shared. The folder owner opens links from the sheet;
-  // nobody else can, which is exactly right for photos of employees' faces.
+  // Not shared: only the folder owner can open the selfies.
   return folder.createFile(blob).getUrl();
 }
 
@@ -210,11 +132,6 @@ function getOrCreateFolder(name) {
   return folders.hasNext() ? folders.next() : DriveApp.createFolder(name);
 }
 
-/**
- * Trims, caps length, and defuses spreadsheet formula injection: a leading
- * = + - or @ would otherwise execute as a formula when the sheet is opened.
- * The apostrophe stores it as literal text.
- */
 function clean(s, max) {
   s = String(s || "").trim().slice(0, max);
   return /^[=+\-@]/.test(s) ? "'" + s : s;

@@ -1,105 +1,17 @@
-/**
- * ============================================================================
- * Singhal Matta & Co. — Knowledge Bank auto-updater (Google Apps Script)
- * ============================================================================
- * WHAT THIS DOES
- * Runs on a timer entirely inside Google's infrastructure — no server, no
- * hosting account, nothing to keep running. The interval is set by the trigger
- * you create in the Apps Script UI, not by this file (currently every 6 hours).
- * Note that updates.js separately refetches the Sheet every 2 hours while a
- * page is left open; the two intervals are unrelated and need not agree.
- * Each run:
- *   1. Fetches official RSS feeds (RBI + PIB Finance Ministry wing).
- *   2. Tags each item into a category (GST / Income Tax / Accountancy /
- *      FEMA / ROC / ICAI) by keyword matching.
- *   3. Appends new items (skipping ones already saved) to a Google Sheet.
- * The website reads that Sheet live (published as JSON) — see updates.js.
- *
- * ⚠️ WHAT EACH SOURCE CAN AND CANNOT GIVE
- * Every URL below was verified by fetching it (July 2026):
- *   RBI press releases      — RSS 2.0, ~10 items          ✅
- *   RBI notifications       — RSS 2.0, ~10 items          ✅
- *   Income Tax e-filing     — RSS 2.0, ~10 items          ✅ (needs scrubbing,
- *                             see NOISE / REFERENCE_PAGE / GENERIC_TITLES)
- *   ET Wealth, BusinessLine, Mint — RSS 2.0, 35–60 items  ✅
- *   GST portal (gst.gov.in) — /rss.xml returns 0 items    ❌
- *   CBIC                    — 404                         ❌
- *   MCA                     — 403                         ❌
- *   ICAI                    — 404                         ❌
- *
- * GST, ROC and ICAI therefore have NO feed and will not fill themselves.
- * Publish those by hand: type a row straight into this Sheet — the website
- * reads the Sheet, so a hand-typed row displays exactly like a fetched one.
- *
- * COPYRIGHT
- * News sources are marked with a `publisher` in SOURCES. For those, only the
- * headline is stored, credited to the outlet, and linked back to its page —
- * the use an RSS feed exists to serve. Their article text is never copied.
- * Do not "improve" this by storing their <description>. The regulators carry
- * no such restriction, so their summaries are reproduced in full.
- *
- * The firm's OLD site (a Webtel template) showed a syndicated news feed that
- * Webtel licensed. That feed was never the firm's to move, and its .aspx pages
- * are not scraped here. These are the publishers' own feeds instead.
- *
- * PIB was removed as a source. Its RSS endpoint ignores the Lang, Mid and
- * Regid parameters entirely and always returns the same general-interest
- * Hindi press releases (PM speeches, census, battery research) — nothing
- * finance-related. An earlier comment here claimed reg=3 was the "Finance
- * Ministry wing"; that is not true, and the URL that shipped had no Regid at
- * all. If ICAI or GST ever publish a real feed, add them to SOURCES below.
- *
- * ============================================================================
- * ONE-TIME SETUP (about 10 minutes)
- * ============================================================================
- * 1. Create a new Google Sheet. Name row 1: Date | Category | Title | Summary | Link
- * 2. In the Sheet, go to Extensions → Apps Script.
- * 3. Delete any starter code, paste this ENTIRE file in, and Save.
- * 4. Click the clock icon (Triggers) in the left sidebar → + Add Trigger:
- *      Function: runUpdate
- *      Event source: Time-driven
- *      Type: Hour timer → Every 2 hours (or 3)
- *    Save. Google will ask you to authorize the script — approve it (it only
- *    touches this one Sheet and reads public news feeds).
- * 5. Run runUpdate once manually (▶ button) to populate the sheet immediately.
- * 6. Publish the sheet so the website can read it:
- *      File → Share → Publish to web → choose "Entire Document", "CSV" is fine
- *      to have selected, then Publish. (Doesn't matter which format you leave
- *      selected — the website uses the sheet's own public JSON endpoint below,
- *      this step just flips the sheet's visibility to "anyone with the link".)
- *    Also: Share (top-right) → General access → "Anyone with the link: Viewer".
- * 7. Copy the Sheet's ID from its URL:
- *      https://docs.google.com/spreadsheets/d/  <THIS PART>  /edit
- * 8. Open updates.js in the website project and paste that ID into
- *    SHEET_ID near the top. Save. Done — the Home page and Knowledge Bank
- *    page now read live from this Sheet, refreshed every couple of hours.
- * ============================================================================
- */
-
 const SHEET_NAME = "Sheet1"; // change if your tab is named differently
 
-// Keeps both the Sheet and the website's fetch small. updates.js pulls the
-// WHOLE sheet on every page load, so an uncapped log of a feed running every
-// two hours forever would eventually make every page slow.
+// Cap on stored rows; the website loads the whole sheet.
 const MAX_ROWS = 200;
 
-/**
- * `publisher` set  → a news outlet. Only the HEADLINE and a LINK BACK are
- *                    stored; the publisher's name goes in the Summary column as
- *                    attribution. Their article text is their copyright and is
- *                    deliberately never copied — a headline plus a link to the
- *                    source is precisely what an RSS feed is published for.
- * `publisher` unset → an official regulator. Government material, so the item's
- *                     own summary text is reproduced in full.
- */
+/** `publisher` set → a news outlet. */
 const SOURCES = [
-  // ---- official regulators ----
+  // official regulators
   { url: "https://www.rbi.org.in/pressreleases_rss.xml", category: "FEMA" },
   // "notifications" is plural. The singular spelling 404s.
   { url: "https://www.rbi.org.in/notifications_rss.xml", category: "FEMA" },
   { url: "https://www.incometax.gov.in/iec/foportal/rss.xml", category: "Income Tax" },
 
-  // ---- news publishers (headline + link only) ----
+  // news publishers (headline + link only)
   {
     url: "https://economictimes.indiatimes.com/wealth/rssfeeds/837555174.cms",
     category: "Income Tax",
@@ -113,30 +25,18 @@ const SOURCES = [
   { url: "https://www.livemint.com/rss/economy", category: "Accountancy", publisher: "Mint" }
 ];
 
-// The Income Tax portal publishes its internal e-campaign SMS and e-mail
-// templates through the same feed as real notices — items titled
-// "e_campaigns_sms-11870" whose body is a mail-merge draft addressed to
-// "Dear BRXXXXXXXK". Those must never reach a client-facing website.
+// Skip the Income Tax portal's e-campaign SMS/email templates.
 const NOISE = /^e[-_ ]?campaigns?[-_ ]/i;
 
-// The same feed also carries static form reference pages, whose entire body is
-// the form's own name ("Form 144 User Manual"). They are not updates, and the
-// site already lists forms on its KB-Forms page, so they'd read as filler.
+// Skip static form reference pages (body is just the form name).
 const REFERENCE_PAGE = /\/newformpage\//i;
 
-// That portal also titles real items with a CMS label ("Notification",
-// "Excel Utility", "ITR 7") instead of a headline. Where the title is this
-// generic, the opening sentence of the body reads far better on the site.
-// The digit in the ITR/Form branches is deliberate: it keeps a real headline
-// like "Formalisation of the MSME sector" from being mistaken for a form number.
+// Generic CMS titles ("Notification", "ITR 7"...): use the first sentence instead.
+// The digit in the ITR/Form patterns avoids matching words like "Formalisation".
 const GENERIC_TITLES = /^(notification|circular|press release|excel utility|news|latest news|itr\s*\d*|form\s*\d[\dA-Za-z/\s-]*)$/i;
 
-// Keyword → category overrides, checked in order, first match wins.
-//
-// These are word-boundary regexes, not substrings. Plain indexOf matching filed
-// "RBI imposes monetary penalty on Satya MicroCapital" under ROC, because "roc"
-// appears inside "MicroCapital". The short keys (roc, mca, tds, gst) are the
-// dangerous ones — they turn up inside ordinary words constantly.
+// Keyword → category, first match wins. Word boundaries, so "roc" doesn't
+// match inside "MicroCapital".
 const KEYWORD_MAP = [
   [/\bgst\b/i, "GST"],
   [/\bgoods and services tax\b/i, "GST"],
@@ -159,18 +59,11 @@ const KEYWORD_MAP = [
   [/\baccounting standard/i, "Accountancy"],
   [/\bauditing standard/i, "Accountancy"],
   [/\baudit\b/i, "Accountancy"],
-  // Deliberately last, and deliberately broad. Requiring a specific phrase threw
-  // away real stories ("Is RBI asking people to pay Rs 7,500 in tax…"), while a
-  // bare "tax" still excludes gold rates, tenders and the monsoon.
+  // Broad catch-all, kept last.
   [/\btax\b/i, "Income Tax"]
 ];
 
-// RBI ships its daily market plumbing through the same feed as real regulatory
-// notifications. None of it is advisory-relevant to the firm's clients, and
-// left in it drowns out everything else — it was 20 of 25 rows.
-// "auction" is matched on its own: the first live run still let through
-// "Auction of State Government Securities" and a VRR auction result, because
-// only the exact phrase "auction result" was listed.
+// Skip routine RBI market notices (auctions, T-bills, money market ops).
 const ROUTINE = /(\bauction\b|weekly statistical supplement|money market operation|treasury bill|government stock|sale\/purchase|rbi bulletin|underwriting commission|premature redemption)/i;
 
 function runUpdate() {
@@ -199,8 +92,7 @@ function runUpdate() {
         if (ROUTINE.test(rawTitle)) return;
         if (!link || existingLinks.has(link)) return;
 
-        // A news headline is published as-is and credited; only official
-        // material has its body text reproduced. See SOURCES above.
+        // News: headline only, credited. Official sources: body text too.
         const summary = src.publisher
           ? src.publisher
           : cleanSummary(rawTitle, getText(item, "description"));
@@ -215,11 +107,7 @@ function runUpdate() {
           if (re.test(haystack)) { category = cat; matched = true; break; }
         }
 
-        // A news feed carries its outlet's whole section — gold rates, nuclear
-        // tenders, the monsoon. Only items that actually name something the firm
-        // advises on belong in a Knowledge Bank, so unmatched news is dropped.
-        // Regulator items are kept whatever they say: the source itself implies
-        // the category, which is what src.category is for.
+        // Drop news items that match no category. Regulator items are always kept.
         if (src.publisher && !matched) return;
 
         rows.push([
@@ -243,19 +131,13 @@ function runUpdate() {
     sheet.getRange(2, 1, rows.length, 5).setValues(rows);
   }
 
-  // Drop the oldest rows past the cap. Row 1 is the header, so data starts at
-  // row 2 and the first row to delete is MAX_ROWS + 2.
+  // Trim the oldest rows past MAX_ROWS (row 1 is the header).
   const dataRows = sheet.getLastRow() - 1;
   if (dataRows > MAX_ROWS) {
     sheet.deleteRows(MAX_ROWS + 2, dataRows - MAX_ROWS);
   }
 }
 
-/**
- * News feeds routinely double-encode their titles, so XmlService hands back
- * text still carrying "&#39;" or "&amp;". Left alone, those render literally
- * on the page.
- */
 function decodeEntities(s) {
   return String(s || "")
     .replace(/&#(\d+);/g, function (_, n) { return String.fromCharCode(Number(n)); })
@@ -273,12 +155,7 @@ function getText(item, tag) {
   return el ? el.getText() : "";
 }
 
-/**
- * <style> and <script> blocks must have their CONTENTS removed, not just their
- * tags. The Income Tax portal ships a stylesheet inside the description of its
- * form entries, so tag-only stripping leaks raw CSS onto the page —
- * "Form 144 User Manual .user-manual-card { display: flex; ... }".
- */
+/** <style> and <script> blocks must have their CONTENTS removed, not just their tags. */
 function stripHtml(s) {
   return s
     .replace(/<(style|script)[^>]*>[\s\S]*?<\/\1>/gi, " ")
@@ -287,15 +164,9 @@ function stripHtml(s) {
     .trim();
 }
 
-/**
- * Turns a feed <description> into something a client can actually read.
- * The Income Tax portal runs on Drupal and prefixes every body with the item's
- * own title followed by an editorial stamp — "Notification admin Mon,
- * 07/13/2026 - 14:27" — before the real text begins. Both are stripped.
- */
+/** Turns a feed <description> into something a client can actually read. */
 function cleanSummary(title, rawDesc) {
-  // Decode AFTER stripping tags: RBI's bodies carry "&amp;" inside real text
-  // ("F.No.4(4)-B(W&amp;M)/2020"), which reached the website verbatim.
+  // Decode entities after stripping tags.
   let s = decodeEntities(stripHtml(rawDesc)).replace(/\s+/g, " ").trim();
   if (title && s.indexOf(title) === 0) s = s.slice(title.length).trim();
   s = s.replace(/^admin\s+\w{3},\s*[\d/]+\s*-\s*[\d:]+\s*/i, "").trim();

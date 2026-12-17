@@ -1,6 +1,6 @@
 <div align="center">
 
-# Singhal Matta & Co. — Chartered Accountants
+# Singhal Matta & Co. | Chartered Accountants
 
 **A full redesign of the website of a New Delhi chartered accountancy firm, established 1973.**
 
@@ -128,11 +128,11 @@ updates.js         Knowledge Bank updates, read live from the Sheet
 apps-script/       Apps Script backends: forms, attendance, Knowledge Bank fetcher
 vercel.json        clean-URL rewrites, security headers, caching
 sitemap.xml        robots.txt   404.html   favicon.svg
-docs/              DEPLOYMENT.md (full setup guide) and screenshots
+docs/              SETUP.md and screenshots
 ```
 
-**Setup, deployment, custom domain and Google Sheets setup are covered step by step in
-[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).**
+Setup, deployment and the Google Sheets backends are covered in
+[`docs/SETUP.md`](docs/SETUP.md).
 
 ---
 
