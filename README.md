@@ -46,9 +46,7 @@ portal, PIB Finance) and business headlines into a Google Sheet, and the site re
 live.
 - News items store **headline only**, credited and linked back to the publisher. No article text
   is copied.
-- When the feed fails, the section shows **nothing** rather than sample data. An earlier version
-  fell back to invented filing deadlines, which is a real risk on a CA firm's site, so that
-  fallback was removed on purpose.
+- If the Sheet can't be read, the section stays empty instead of showing placeholder data.
 - Staff can publish an update by hand just by typing a row into the Sheet.
 
 ### 📨 Enquiry, contact and careers forms with no paid service
