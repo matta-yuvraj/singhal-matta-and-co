@@ -275,10 +275,5 @@ sitemap.xml          submitted to search engines; lists the clean URLs
 robots.txt           crawl policy + sitemap pointer
 404.html             branded not-found page
 favicon.svg          "SM" monogram
-uploads/             image assets — currently unreferenced by any page
-_ds/                 design-system export — currently unreferenced by any page
+uploads/             photos used on the Home, About and Team pages
 ```
-
-`_ds/` and `uploads/` are both leftovers from the design phase; nothing in the site
-links to them. They're kept for reference and can be deleted without any effect on
-the site.
